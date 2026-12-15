@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <ModFolderName>local.geareo.python</ModFolderName>
+    <ModsRoot Condition="'$(ModsRoot)' == ''">$(MSBuildThisFileDirectory)../../Mods</ModsRoot>
+  </PropertyGroup>
+  <Import Project="../GeareoReferences.props" />
+  <ItemGroup>
+    <ProjectReference Include="../GeareoModLoader.csproj" Private="false" />
+    <Compile Include="../CompilerAttributes.cs" />
+    <Reference Include="$(BepInExRoot)/interop/Il2CppSystem.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/Unity.InputSystem.dll" Private="false" />
+    <None Update="mod.json;worker.py;editor.py;examples/*.py" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="InstallGeareoMod" AfterTargets="Build" Condition="'$(InstallMod)' == 'true'">
+    <ItemGroup>
+      <ModFiles Include="$(TargetDir)**/*" Exclude="$(TargetDir)**/*.pdb;$(TargetDir)**/*.runtimeconfig.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModFiles)"
+          DestinationFiles="@(ModFiles->'$(ModsRoot)/$(ModFolderName)/%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+</Project>

@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <BepInExRoot Condition="'$(BepInExRoot)' == ''">$(MSBuildThisFileDirectory)../BepInEx</BepInExRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(BepInExRoot)/core/BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/core/0Harmony.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/core/Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/Core.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/Rhizomatic.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/UnityEngine.CoreModule.dll" Private="false" />
+  </ItemGroup>
+</Project>

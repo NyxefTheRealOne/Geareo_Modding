@@ -1,0 +1,12 @@
+[
+  {
+    "id": "local.geareo.python",
+    "name": "Geareo Python Circuits",
+    "version": "1.2.1",
+    "creator": "NyxefTheRealOne",
+    "description": "Program Circuit blocks in Python and control Stepper Motors.",
+    "package": "PythonCircuits-1.2.1.zip",
+    "sha256": "8ee841b73c8e255b35acd16738ef733ad33a642fc5141ff9d7701abbfa29a61b",
+    "cover": "cover.png"
+  }
+]
