@@ -21,7 +21,6 @@ internal sealed class ModsMenu
     private static readonly Vector2 Center = new(.5f, .5f);
     private static readonly Vector2 Top = new(.5f, 1);
     private static readonly Vector2 Bottom = new(.5f, 0);
-
     private readonly ModLibrary _library;
     private readonly RectTransform _root;
     private readonly Font _font;
@@ -79,7 +78,6 @@ internal sealed class ModsMenu
         }
         _root.gameObject.SetActive(visible);
     }
-
     internal void Destroy()
     {
         Close();
@@ -174,7 +172,6 @@ internal sealed class ModsMenu
         Remove(_overlay);
         _overlay = null;
     }
-
     private void Render()
     {
         ClearPanel();
@@ -497,7 +494,6 @@ internal sealed class ModsMenu
             alignment: TextAnchor.MiddleCenter);
         return button;
     }
-
     private Text Label(RectTransform parent, string value, Vector2 anchor, float x, float y,
         float width, float height, int fontSize, Color? color = null, TextAnchor alignment = TextAnchor.MiddleLeft)
     {
