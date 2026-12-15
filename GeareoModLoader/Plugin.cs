@@ -9,7 +9,7 @@ namespace GeareoModLoader;
 [BepInPlugin("local.geareo.modloader", "Geareo Mod Loader", Version)]
 public sealed class Plugin : BasePlugin
 {
-    internal const string Version = "1.1.0";
+    internal const string Version = "1.2.0";
     internal static ManualLogSource Logger { get; private set; } = null!;
     internal static ModLibrary Library { get; private set; } = null!;
     private static MainMenuPage? _page;

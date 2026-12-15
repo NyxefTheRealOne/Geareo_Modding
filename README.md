@@ -1,10 +1,14 @@
 # Geareo Mod Loader
 
-Download **GeareoModLoader-Setup.ps1** from [Releases](https://github.com/NyxefTheRealOne/Geareo_Modding/releases). Read the script before running it. On Windows, open PowerShell in the Geareo folder and run `powershell -NoProfile -ExecutionPolicy Bypass -File .\GeareoModLoader-Setup.ps1`. The script installs the loader and, if needed, downloads BepInEx 6 for Unity IL2CPP.
+Download **GeareoModLoader-Setup.zip** from [Releases](https://github.com/NyxefTheRealOne/Geareo_Modding/releases), extract the whole ZIP anywhere, and double-click **Install.cmd**. Close Geareo before running setup. It finds Geareo in your Steam libraries and installs the included mod loader. If BepInEx is missing, setup downloads and installs it automatically.
 
 Open **Mods → Mod repo** on the title screen to install a mod. Enable it under **Installed**, then restart Geareo. For a local package, put its folder inside `Mods` beside `geareo.exe` and choose **Refresh**.
 
-The loader checks GitHub Releases on the title screen. When a newer version is available, choose **Update** to download and run the setup script.
+The loader checks GitHub Releases on the title screen. When a newer version is available, choose **Update** to download the installer ZIP and apply it after Geareo closes. If you have version 1.1 or earlier, install the new ZIP once to switch to the new updater.
+
+## Package the Windows installer
+
+From the repository root, run `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\New-SetupZip.ps1` to build `GeareoModLoader-Setup.zip` with the checked-in loader DLL. Upload that ZIP to the GitHub release. The release tag must match the loader version, for example v1.2.0.
 
 ## Build from source
 

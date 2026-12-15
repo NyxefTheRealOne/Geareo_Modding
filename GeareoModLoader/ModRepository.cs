@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO.Compression;
 using System.Net;
 using System.Security.Cryptography;
@@ -13,7 +14,7 @@ internal sealed record LoaderRelease(string Tag, string Url, string Sha256);
 internal static class ModRepository
 {
     internal const string Repository = "NyxefTheRealOne/Geareo_Modding";
-    internal const string Installer = "GeareoModLoader-Setup.exe";
+    internal const string Installer = "GeareoModLoader-Setup.zip";
     internal const int CoverLimit = 1024 * 1024;
     private const int PackageLimit = 32 * 1024 * 1024;
     private const string Catalog = "https://raw.githubusercontent.com/" + Repository + "/main/mods/";
@@ -104,11 +105,53 @@ internal static class ModRepository
 
     internal static async Task<string> DownloadInstaller(LoaderRelease release)
     {
-        byte[] installer = await Download(release.Url, 64 * 1024 * 1024).ConfigureAwait(false);
-        Verify(installer, release.Sha256);
-        string path = Path.Combine(Path.GetTempPath(), $"GeareoSetup-{Guid.NewGuid():N}.exe");
-        await File.WriteAllBytesAsync(path, installer).ConfigureAwait(false);
-        return path;
+        byte[] installer = await Download(release.Url, 4 * 1024 * 1024).ConfigureAwait(false);
+        return StageInstaller(installer, release.Sha256);
+    }
+
+    internal static string StageInstaller(byte[] installer, string hash)
+    {
+        Verify(installer, hash);
+        using var archive = new ZipArchive(new MemoryStream(installer));
+        string directory = Path.Combine(Path.GetTempPath(), $"GeareoUpdate-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(directory);
+        const string script = "GeareoModLoader-Setup.ps1";
+        try
+        {
+            foreach (string name in new[] { script, "GeareoModLoader.dll" })
+            {
+                var entry = archive.GetEntry(name);
+                if (entry is null || entry.Length is <= 0 or > 1024 * 1024)
+                    throw new InvalidDataException($"The update ZIP is missing a valid {name}.");
+                entry.ExtractToFile(Path.Combine(directory, name));
+            }
+            return Path.Combine(directory, script);
+        }
+        catch
+        {
+            Directory.Delete(directory, recursive: true);
+            throw;
+        }
+    }
+
+    internal static Process StartInstaller(string script, string gameRoot, int processId)
+    {
+        string powershell = Path.Combine(Environment.SystemDirectory,
+            "WindowsPowerShell", "v1.0", "powershell.exe");
+        var start = new ProcessStartInfo(powershell) { UseShellExecute = true };
+        foreach (string arg in new[] { "-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass",
+            "-File", script, "-UpdatePackage", "-GameDirectory", gameRoot,
+            "-WaitForProcessId", processId.ToString(System.Globalization.CultureInfo.InvariantCulture) })
+            start.ArgumentList.Add(arg);
+        try
+        {
+            return Process.Start(start) ?? throw new InvalidOperationException("The installer did not start.");
+        }
+        catch
+        {
+            Directory.Delete(Path.GetDirectoryName(script)!, recursive: true);
+            throw;
+        }
     }
 
     private static async Task<byte[]> Download(string url, int limit)
