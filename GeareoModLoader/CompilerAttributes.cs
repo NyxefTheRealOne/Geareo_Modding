@@ -1,7 +1,5 @@
 namespace System.Runtime.CompilerServices;
 
-// Unity's generated interop reference exposes constructor-less definitions of
-// these attributes. Supply the standard compiler metadata for this assembly.
 [AttributeUsage(AttributeTargets.All)]
 internal sealed class NullableAttribute : Attribute
 {
