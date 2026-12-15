@@ -3,7 +3,6 @@ using BepInEx.Logging;
 using HarmonyLib;
 
 namespace GeareoModLoader;
-
 public interface IGeareoMod
 {
     void Load(ModContext context);
@@ -14,7 +13,6 @@ public sealed class ModContext
     private readonly int _prefixOrder;
     private readonly int _resultOrder;
     private readonly List<Action> _rollback = new();
-
     public string Id { get; }
     public string Directory { get; }
     public string DataDirectory { get; }
@@ -34,7 +32,6 @@ public sealed class ModContext
         Harmony = new Harmony("geareo.mods." + Id);
     }
 
-    /// <summary>Registers a patch using the priority selected in the Mods menu.</summary>
     public void Patch(MethodBase target, MethodInfo? prefix = null, MethodInfo? postfix = null,
         MethodInfo? transpiler = null, MethodInfo? finalizer = null, MethodInfo? ilManipulator = null)
     {
@@ -44,7 +41,6 @@ public sealed class ModContext
             Ordered(ilManipulator, _resultOrder));
     }
 
-    /// <summary>Registers cleanup for a startup side effect in case Load throws.</summary>
     public void OnLoadFailure(Action cleanup)
     {
         ArgumentNullException.ThrowIfNull(cleanup);
@@ -52,7 +48,6 @@ public sealed class ModContext
     }
 
     internal void CompleteLoad() => _rollback.Clear();
-
     internal void RollBack()
     {
         try { Harmony.UnpatchSelf(); }
