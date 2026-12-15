@@ -57,7 +57,6 @@ public sealed class Plugin : BasePlugin
             }
         }
     }
-
     [HarmonyPatch(typeof(MainMenuScene), nameof(MainMenuScene.OnDispose))]
     private static class MainSceneDisposeHook
     {
