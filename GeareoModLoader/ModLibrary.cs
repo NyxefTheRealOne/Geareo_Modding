@@ -7,7 +7,6 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using BepInEx;
 using BepInEx.Logging;
-
 namespace GeareoModLoader;
 
 internal sealed class ModManifest
@@ -49,7 +48,6 @@ internal sealed class ModLibrary
     private readonly Dictionary<string, ModSelection> _startupSelections = new(StringComparer.Ordinal);
     private readonly Dictionary<string, ModStatus> _status = new(StringComparer.Ordinal);
     private readonly Dictionary<Guid, string> _entryModules = new();
-
     internal string Root { get; }
     internal string? SettingsError { get; private set; }
     internal IReadOnlyList<ModPackage> Packages { get; private set; } = Array.Empty<ModPackage>();
@@ -138,7 +136,6 @@ internal sealed class ModLibrary
         {
             problems.Add($"Could not scan mods. {ex.Message}");
         }
-
         Packages = packages.GroupBy(p => p.Manifest.Id, StringComparer.Ordinal).Where(group =>
         {
             if (group.Count() == 1)
@@ -156,7 +153,6 @@ internal sealed class ModLibrary
 
     internal ModSelection Selection(ModPackage package) =>
         _selection.GetValueOrDefault(package.Manifest.Id) ?? new ModSelection(false, null);
-
     internal int EffectivePriority(ModPackage package) =>
         Selection(package).Priority ?? package.Manifest.Priority;
 
@@ -202,12 +198,10 @@ internal sealed class ModLibrary
             Directory.CreateDirectory(dataDirectory);
             var loadContext = new PackageLoadContext(package);
             var assembly = loadContext.LoadFromAssemblyPath(entryPath);
-            // Harmony restores patch methods using the module ID and metadata token.
             _entryModules.Add(moduleId, manifest.Id);
             var type = assembly.GetType(manifest.EntryType, throwOnError: true)!;
             if (!typeof(IGeareoMod).IsAssignableFrom(type) || !type.IsClass || type.IsAbstract)
                 throw new InvalidDataException($"{manifest.EntryType} must be a concrete IGeareoMod.");
-            // Harmony sorts each patch stage in descending priority.
             int prefixOrder = HarmonyLib.Priority.Normal + count - position;
             int resultOrder = HarmonyLib.Priority.Normal + position + 1;
             context = new ModContext(package, dataDirectory, EffectivePriority(package), prefixOrder, resultOrder);
@@ -268,7 +262,6 @@ internal sealed class ModLibrary
             throw new InvalidDataException("Exclusive claims must be unique resource names.");
     }
 }
-
 internal sealed class PackageLoadContext : AssemblyLoadContext
 {
     private static readonly Assembly Loader = typeof(ModContext).Assembly;
