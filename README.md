@@ -1,20 +1,18 @@
 # Geareo Mod Loader
 
-Download **GeareoModLoader-Setup.exe** from [Releases](https://github.com/NyxefTheRealOne/Geareo_Modding/releases). Close Geareo, run setup, and select the folder containing `geareo.exe`. On a fresh Windows installation, setup downloads BepInEx 6 for Unity IL2CPP.
+Download **GeareoModLoader-Setup.ps1** from [Releases](https://github.com/NyxefTheRealOne/Geareo_Modding/releases). Read the script before running it. On Windows, open PowerShell in the Geareo folder and run `powershell -NoProfile -ExecutionPolicy Bypass -File .\GeareoModLoader-Setup.ps1`. The script installs the loader and, if needed, downloads BepInEx 6 for Unity IL2CPP.
 
-Open **Mods → Mod repo** on the title screen to install a mod. Enable it under **Installed**, then restart Geareo. [Python Circuits](GeareoModLoader/PythonCircuits) adds Python scripting and Stepper Motors. To install a local package, put its folder inside `Mods` beside `geareo.exe` and choose **Refresh**.
+Open **Mods → Mod repo** on the title screen to install a mod. Enable it under **Installed**, then restart Geareo. For a local package, put its folder inside `Mods` beside `geareo.exe` and choose **Refresh**.
 
-The loader checks GitHub Releases on the title screen. When a newer installer is available, choose **Update** to download it and close Geareo for installation.
+The loader checks GitHub Releases on the title screen. When a newer version is available, choose **Update** to download and run the setup script.
 
 ## Build from source
 
-Run Geareo with BepInEx 6 for Windows x64 Unity IL2CPP to generate the game references. With the .NET 6 targeting pack installed, run `dotnet build GeareoModLoader/GeareoModLoader.csproj -c Release -p:BepInExRoot="<absolute path to BepInEx>"`. Close Geareo before copying the DLL to `BepInEx/plugins/GeareoModLoader`. The loader and Python Circuits target Geareo 0.12.0.
-
-The setup source is in `GeareoModLoader/Installer/Setup.cs`. Compile it as a .NET Framework 4.8 Windows executable, reference `System.Windows.Forms`, `System.IO.Compression`, and `System.IO.Compression.FileSystem`, and embed the built loader DLL as a resource named `Loader`.
+Run Geareo with BepInEx 6 for Windows x64 Unity IL2CPP to generate the game references. With the .NET 6 targeting pack installed, run `dotnet build GeareoModLoader/GeareoModLoader.csproj -c Release -p:BepInExRoot="<absolute path to BepInEx>"`. Close Geareo before copying the DLL to `BepInEx/plugins/GeareoModLoader`. The loader targets Geareo 0.12.0.
 
 ## Make a mod
 
-Reference the loader DLL and implement `IGeareoMod.Load(ModContext context)`. Put the compiled DLL, runtime dependencies, and a `mod.json` manifest in the package folder. Include a landscape `cover.png` (up to 1 MiB) for the in-game list. See the [catalog guide](mods) for publication.
+Reference the loader DLL and implement `IGeareoMod.Load(ModContext context)`. Put the compiled DLL, runtime dependencies, and a `mod.json` manifest in the package folder. Include a landscape `cover.png` up to 1 MiB for the in-game list. See the [catalog guide](mods) for publication.
 
 ### Manifest and API
 
@@ -22,7 +20,7 @@ Reference the loader DLL and implement `IGeareoMod.Load(ModContext context)`. Pu
 | --- | --- |
 | `apiVersion` | `1`. |
 | `id` | Unique, stable lowercase ID, such as `author.mod-name`. Saved preferences and data use this ID. |
-| `name`, `version`, `description` | Name and version are required. The description is optional. |
+| `name`, `version`, `description` | Name and version are required. The description is optional and appears in the in-game mod list. |
 | `creator` | Display name of the creator. Required for catalog entries. |
 | `assembly` | Entry DLL filename in the package folder. |
 | `entryType` | Fully qualified name of a concrete `IGeareoMod` with a public parameterless constructor. |
