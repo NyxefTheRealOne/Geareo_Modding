@@ -1,9 +1,9 @@
 [
   {
     "id": "local.geareo.python",
-    "name": "Geareo Python Circuits",
+    "name": "Python Scripter",
     "version": "1.2.3",
-    "creator": "NyxefTheRealOne",
+    "creator": "Nyxef",
     "description": "Program Circuit blocks in Python and control Stepper Motors.",
     "package": "PythonCircuits-1.2.3.zip",
     "sha256": "aee791d0b2b55dcdca057d190cff26684c0134bfb1ba438a85aecbe73a342573",
