@@ -137,9 +137,7 @@ internal sealed class ModsMenu
                 {
                     using var game = Process.GetCurrentProcess();
                     string gameRoot = Path.TrimEndingDirectorySeparator(Paths.GameRootPath);
-                    using var installer = Process.Start(new ProcessStartInfo(download.Result,
-                        $"\"{gameRoot}\" {game.Id}") { UseShellExecute = true })
-                        ?? throw new InvalidOperationException("The installer did not start.");
+                    using var installer = ModRepository.StartInstaller(download.Result, gameRoot, game.Id);
                     _dismissedUpdate = true;
                     ClosePrompt();
                     Application.Quit();
