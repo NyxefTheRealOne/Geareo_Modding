@@ -1,9 +1,9 @@
 {
   "apiVersion": 1,
   "id": "local.geareo.python",
-  "name": "Geareo Python Circuits",
+  "name": "Python Scripter",
   "version": "1.2.3",
-  "creator": "NyxefTheRealOne",
+  "creator": "Nyxef",
   "description": "Program Circuit blocks in Python and control Stepper Motors.",
   "assembly": "PythonCircuits.dll",
   "entryType": "GeareoPython.PythonCircuitsMod"
