@@ -6,13 +6,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <GenerateDependencyFile>false</GenerateDependencyFile>
+    <ModLoaderDirectory>$(MSBuildThisFileDirectory)../../../GeareoModLoader</ModLoaderDirectory>
     <ModFolderName>local.geareo.python</ModFolderName>
-    <ModsRoot Condition="'$(ModsRoot)' == ''">$(MSBuildThisFileDirectory)../../Mods</ModsRoot>
+    <ModsRoot Condition="'$(ModsRoot)' == ''">$(MSBuildThisFileDirectory)../../../Mods</ModsRoot>
   </PropertyGroup>
-  <Import Project="../GeareoReferences.props" />
+  <Import Project="$(ModLoaderDirectory)/GeareoReferences.props" />
   <ItemGroup>
-    <ProjectReference Include="../GeareoModLoader.csproj" Private="false" />
-    <Compile Include="../CompilerAttributes.cs" />
+    <ProjectReference Include="$(ModLoaderDirectory)/GeareoModLoader.csproj" Private="false" />
+    <Compile Include="$(ModLoaderDirectory)/CompilerAttributes.cs" />
     <Reference Include="$(BepInExRoot)/interop/Il2CppSystem.dll" Private="false" />
     <Reference Include="$(BepInExRoot)/interop/Newtonsoft.Json.dll" Private="false" />
     <Reference Include="$(BepInExRoot)/interop/UnityEngine.PhysicsModule.dll" Private="false" />
