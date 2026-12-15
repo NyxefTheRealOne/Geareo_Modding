@@ -17,7 +17,7 @@
     <Reference Include="$(BepInExRoot)/interop/Newtonsoft.Json.dll" Private="false" />
     <Reference Include="$(BepInExRoot)/interop/UnityEngine.PhysicsModule.dll" Private="false" />
     <Reference Include="$(BepInExRoot)/interop/Unity.InputSystem.dll" Private="false" />
-    <None Update="mod.json;worker.py;editor.py;examples/*.py" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="mod.json;worker.py;editor.py;examples/*.py;builtin_projects/**/*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="InstallGeareoMod" AfterTargets="Build" Condition="'$(InstallMod)' == 'true'">
     <ItemGroup>

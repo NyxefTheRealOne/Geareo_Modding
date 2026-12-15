@@ -21,6 +21,7 @@ public sealed class PythonCircuitsMod : IGeareoMod
     internal static readonly Dictionary<IntPtr, StepperDrive> Motors = new();
     internal static readonly Dictionary<IntPtr, (int PartCount, int Tick)> ActiveWorlds = new();
     internal const string ScriptKey = "geareo_python_script";
+    internal const string AngleSensorKey = "geareo_python_angle_sensor";
     internal const string StepperKey = "geareo_python_stepper";
     internal const string StepperTorqueScaleKey = "geareo_python_stepper_torque_scale";
     internal const string StepperTitle = "geareo_python_stepper_title";
@@ -52,6 +53,7 @@ public sealed class PythonCircuitsMod : IGeareoMod
                 File.Copy(example, destination);
         }
 
+        BuiltinDemo.Install(context.Directory);
         context.Harmony.PatchAll(typeof(PythonCircuitsMod).Assembly);
         Logger.LogInfo("Python circuit and stepper hooks installed.");
     }
@@ -201,6 +203,19 @@ internal static class BearingInspector
     {
         if (__instance is null || __0 is null)
             return;
+        var sensor = PythonCircuitsMod.ReadSetting(__instance, PythonCircuitsMod.AngleSensorKey) == "true";
+        var readOnly = __0.Toggle("Python angle sensor", sensor, Array.Empty<ViewParam>());
+        if (readOnly != sensor)
+        {
+            PythonCircuitsMod.WriteSetting(__instance, PythonCircuitsMod.AngleSensorKey, readOnly ? "true" : "");
+            if (readOnly)
+            {
+                PythonCircuitsMod.WriteSetting(__instance, PythonCircuitsMod.StepperKey, "");
+                __instance.useMotor.SetValue(false);
+            }
+        }
+        if (readOnly)
+            return;
         var current = PythonCircuitsMod.ReadSetting(__instance, PythonCircuitsMod.StepperKey) == "true";
         var enabled = __0.Toggle("Python stepper", current, Array.Empty<ViewParam>());
         if (enabled == current)
@@ -280,19 +295,35 @@ internal static class SimulationSignalTick
         var part = sim?.part;
         if (part is null)
             return;
-        if (!PythonCircuitsMod.Circuits.ContainsKey(sim!.Pointer))
+        if (sim!.TryCast<GrabberPartSim>() is { } grabber)
+        {
+            foreach (var existing in PythonCircuitsMod.Circuits.Values)
+                if (existing.Simulation == sim.project.Pointer)
+                    existing.RegisterGrabber(grabber);
+        }
+        if (!PythonCircuitsMod.Circuits.ContainsKey(sim.Pointer))
         {
             string? script = PythonCircuitsMod.ScriptPath(PythonCircuitsMod.ReadSetting(part, PythonCircuitsMod.ScriptKey));
             if (script is not null && sim.TryCast<CircuitPartSim>() is { } circuit &&
                 part.TryCast<CircuitPart>() is { } definition)
             {
-                PythonCircuitsMod.Circuits.Add(sim.Pointer, new CircuitSession(circuit, definition, script));
+                var session = new CircuitSession(circuit, definition, script);
+                PythonCircuitsMod.Circuits.Add(sim.Pointer, session);
+                var parts = sim.project.parts;
+                if (parts is not null)
+                {
+                    for (int i = 0; i < parts.Count; i++)
+                        if (parts[i].TryCast<GrabberPartSim>() is { } existingGrabber)
+                            session.RegisterGrabber(existingGrabber);
+                }
             }
         }
-        if (!PythonCircuitsMod.Motors.ContainsKey(sim.Pointer) && PythonCircuitsMod.ReadSetting(part, PythonCircuitsMod.StepperKey) == "true" &&
+        bool sensor = PythonCircuitsMod.ReadSetting(part, PythonCircuitsMod.AngleSensorKey) == "true";
+        bool stepper = PythonCircuitsMod.ReadSetting(part, PythonCircuitsMod.StepperKey) == "true";
+        if (!PythonCircuitsMod.Motors.ContainsKey(sim.Pointer) && (sensor || stepper) &&
             sim.TryCast<BearingPartSim>() is { } bearing && bearing.joint)
         {
-            PythonCircuitsMod.Motors.Add(sim.Pointer, new StepperDrive(bearing));
+            PythonCircuitsMod.Motors.Add(sim.Pointer, new StepperDrive(bearing, sensor));
         }
     }
 }

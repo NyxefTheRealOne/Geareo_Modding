@@ -1,0 +1,2474 @@
+{
+  "version": "0.12.0+203-26.343",
+  "parts": {
+    "lastId": 280,
+    "entities": [
+      {
+        "key": "box",
+        "id": 23,
+        "data": {
+          "width": 0.5,
+          "height": 0.125,
+          "depth": 0.5,
+          "color": "#505050",
+          "material": "wod",
+          "name": "box#23",
+          "_c": [
+            -0.5439846,
+            0.0624999851,
+            -0.1206388,
+            -6.83019E-06,
+            0.0,
+            0.0
+          ],
+          "_m": {},
+          "isStatic": true
+        }
+      },
+      {
+        "key": "bearing",
+        "id": 26,
+        "data": {
+          "height": 0.125,
+          "top": 0.125,
+          "bottom": 0.0,
+          "radius": 0.25,
+          "shaftRadius": 0.15625,
+          "useMotor": false,
+          "channel": 1,
+          "freeSpin": true,
+          "velocity": 1000,
+          "torque": 1.0,
+          "inverted": false,
+          "oneway": false,
+          "detent": 0,
+          "auto": false,
+          "forwardSignal": {
+            "type": 1,
+            "key": 63,
+            "message": "",
+            "mouse": 0
+          },
+          "backwardSignal": {
+            "type": 1,
+            "key": 64,
+            "message": "",
+            "mouse": 0
+          },
+          "color": "#505050",
+          "shaftColor": "#505050",
+          "bodyShape": 1,
+          "material": "wod",
+          "shaftMaterial": "stl",
+          "name": "Base_sensor",
+          "_c": [
+            -0.5439846,
+            0.187499985,
+            -0.120638818,
+            -6.83019E-06,
+            0.0,
+            0.0
+          ],
+          "_m": {
+            "geareo_python_angle_sensor": "true"
+          }
+        }
+      },
+      {
+        "key": "glue",
+        "id": 27,
+        "data": {
+          "size": 0.05,
+          "name": "glue#27",
+          "_c": [
+            -0.5439846,
+            0.124999985,
+            -0.12063881,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "spur_gear",
+        "id": 29,
+        "data": {
+          "height": 0.125,
+          "teeth": 23,
+          "skip": 0,
+          "innerRadius": 0.125,
+          "color": "#585858",
+          "material": "stl",
+          "hole": false,
+          "inlay": "spk",
+          "module": 2,
+          "name": "spur_gear#29",
+          "_c": [
+            -0.5439846,
+            0.4375,
+            -0.120638847,
+            2.83658661E-08,
+            285.0,
+            7.07873369E-06
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 30,
+        "data": {
+          "size": 0.05,
+          "name": "glue#30",
+          "_c": [
+            -0.5439846,
+            0.375,
+            -0.12063884,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "box",
+        "id": 32,
+        "data": {
+          "width": 0.875,
+          "height": 0.125,
+          "depth": 0.375,
+          "color": "#505050",
+          "material": "wod",
+          "name": "box#32",
+          "_c": [
+            0.143515408,
+            0.0624999925,
+            -0.0581388026,
+            -6.83019E-06,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 33,
+        "data": {
+          "size": 0.05,
+          "name": "glue#33",
+          "_c": [
+            -0.2939846,
+            0.0624999851,
+            -0.1206388,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "box",
+        "id": 35,
+        "data": {
+          "width": 0.375,
+          "height": 0.125,
+          "depth": 0.375,
+          "color": "#505050",
+          "material": "wod",
+          "name": "box#35",
+          "_c": [
+            -0.043984592,
+            0.06250004,
+            0.3168612,
+            -6.83019E-06,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 36,
+        "data": {
+          "size": 0.05,
+          "name": "glue#36",
+          "_c": [
+            -0.043984592,
+            0.0625000149,
+            0.129361212,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 41,
+        "data": {
+          "size": 0.05,
+          "name": "glue#41",
+          "_c": [
+            -0.043984592,
+            0.12500003,
+            0.3793612,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "box",
+        "id": 43,
+        "data": {
+          "width": 0.375,
+          "height": 0.125,
+          "depth": 0.375,
+          "color": "#505050",
+          "material": "wod",
+          "name": "box#43",
+          "_c": [
+            -0.043984592,
+            0.18750003,
+            0.3168612,
+            -6.83019E-06,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 44,
+        "data": {
+          "size": 0.05,
+          "name": "glue#44",
+          "_c": [
+            -0.043984592,
+            0.125000045,
+            0.3793612,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 47,
+        "data": {
+          "size": 0.0625,
+          "name": "glue#47",
+          "_c": [
+            -0.0186209716,
+            0.252311736,
+            0.270219684,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "bearing",
+        "id": 49,
+        "data": {
+          "height": 0.25,
+          "top": 0.125,
+          "bottom": 0.0,
+          "radius": 0.1875,
+          "shaftRadius": 0.09375,
+          "useMotor": false,
+          "channel": 1,
+          "freeSpin": false,
+          "velocity": 1000,
+          "torque": 1.0,
+          "inverted": false,
+          "oneway": false,
+          "detent": 0,
+          "auto": false,
+          "forwardSignal": {
+            "type": 1,
+            "key": 63,
+            "message": "",
+            "mouse": 0
+          },
+          "backwardSignal": {
+            "type": 1,
+            "key": 64,
+            "message": "",
+            "mouse": 0
+          },
+          "color": "#505050",
+          "shaftColor": "#585858",
+          "bodyShape": 1,
+          "material": "wod",
+          "shaftMaterial": "stl",
+          "name": "bearing#49",
+          "_c": [
+            -0.043984592,
+            0.4375001,
+            0.379361153,
+            270.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 50,
+        "data": {
+          "size": 0.05,
+          "name": "glue#50",
+          "_c": [
+            -0.043984592,
+            0.25000006,
+            0.3793612,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "worm_gear",
+        "id": 54,
+        "data": {
+          "radius": 0.125,
+          "teeth": 5,
+          "hole": false,
+          "innerRadius": 0.03125,
+          "inverted": false,
+          "module": 2,
+          "color": "#585858",
+          "material": "stl",
+          "name": "worm_gear#54",
+          "_c": [
+            -0.043984618,
+            0.43749997,
+            -0.120638877,
+            285.0,
+            90.0,
+            270.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 55,
+        "data": {
+          "size": 0.05,
+          "name": "glue#55",
+          "_c": [
+            -0.043984592,
+            0.43750006,
+            0.129361123,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "spur_gear",
+        "id": 57,
+        "data": {
+          "height": 0.125,
+          "teeth": 8,
+          "skip": 0,
+          "innerRadius": 0.03125,
+          "color": "#585858",
+          "material": "stl",
+          "hole": false,
+          "inlay": "spk",
+          "module": 2,
+          "name": "spur_gear#57",
+          "_c": [
+            -0.043984618,
+            0.43749997,
+            -0.433138877,
+            75.00004,
+            270.0,
+            90.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 58,
+        "data": {
+          "size": 0.05,
+          "name": "glue#58",
+          "_c": [
+            -0.043984618,
+            0.43749997,
+            -0.370638877,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 64,
+        "data": {
+          "size": 0.05,
+          "name": "glue#64",
+          "_c": [
+            -0.5439846,
+            0.187499955,
+            -0.370638847,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "bearing",
+        "id": 67,
+        "data": {
+          "height": 0.25,
+          "top": 0.25,
+          "bottom": 0.0,
+          "radius": 0.0625,
+          "shaftRadius": 0.03125,
+          "useMotor": false,
+          "channel": 1,
+          "freeSpin": false,
+          "velocity": 1000,
+          "torque": 1.0,
+          "inverted": false,
+          "oneway": false,
+          "detent": 0,
+          "auto": false,
+          "forwardSignal": {
+            "type": 1,
+            "key": 63,
+            "message": "",
+            "mouse": 0
+          },
+          "backwardSignal": {
+            "type": 1,
+            "key": 64,
+            "message": "",
+            "mouse": 0
+          },
+          "color": "#505050",
+          "shaftColor": "#585858",
+          "bodyShape": 1,
+          "material": "wod",
+          "shaftMaterial": "stl",
+          "name": "bearing#67",
+          "_c": [
+            -0.5439846,
+            0.187499925,
+            -0.433138847,
+            3.1185773E-05,
+            179.999985,
+            90.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 68,
+        "data": {
+          "size": 0.05,
+          "name": "glue#68",
+          "_c": [
+            -0.5439846,
+            0.187499955,
+            -0.370638847,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "worm_gear",
+        "id": 72,
+        "data": {
+          "radius": 0.11333546,
+          "teeth": 3,
+          "hole": false,
+          "innerRadius": 0.03125,
+          "inverted": false,
+          "module": 2,
+          "color": "#585858",
+          "material": "stl",
+          "name": "worm_gear#72",
+          "_c": [
+            -0.0189845264,
+            0.187499747,
+            -0.433138549,
+            60.0000038,
+            179.999878,
+            89.99997
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 73,
+        "data": {
+          "size": 0.05,
+          "name": "glue#73",
+          "_c": [
+            -0.168984532,
+            0.187499866,
+            -0.4331387,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "bearing",
+        "id": 75,
+        "data": {
+          "height": 0.375,
+          "top": 0.125,
+          "bottom": 0.0,
+          "radius": 0.1875,
+          "shaftRadius": 0.0625,
+          "useMotor": true,
+          "channel": 1,
+          "freeSpin": false,
+          "velocity": 3000,
+          "torque": 2.0,
+          "inverted": false,
+          "oneway": false,
+          "detent": 0,
+          "auto": false,
+          "forwardSignal": {
+            "type": 0,
+            "key": 0,
+            "message": "",
+            "mouse": 0
+          },
+          "backwardSignal": {
+            "type": 0,
+            "key": 0,
+            "message": "",
+            "mouse": 0
+          },
+          "color": "#505050",
+          "shaftColor": "#585858",
+          "bodyShape": 1,
+          "material": "wod",
+          "shaftMaterial": "stl",
+          "name": "Base_motor",
+          "_c": [
+            0.44351542,
+            0.187499821,
+            -0.433137774,
+            270.0,
+            89.99988,
+            0.0
+          ],
+          "_m": {
+            "geareo_python_stepper": "true",
+            "geareo_python_stepper_torque_scale": "4"
+          }
+        }
+      },
+      {
+        "key": "glue",
+        "id": 76,
+        "data": {
+          "size": 0.05,
+          "name": "glue#76",
+          "_c": [
+            0.13101542,
+            0.187499762,
+            -0.4331383,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 78,
+        "data": {
+          "size": 0.0625,
+          "name": "glue#78",
+          "_c": [
+            0.334705532,
+            0.0215884447,
+            -0.245637983,
+            90.0,
+            -0.000122943413,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "cylinder",
+        "id": 81,
+        "data": {
+          "segments": 24,
+          "snapPoint": 4,
+          "height": 0.75,
+          "topRadius": 0.1875,
+          "bottomRadius": 0.1875,
+          "color": "#FF6E00",
+          "material": "wod",
+          "name": "cylinder#81",
+          "_c": [
+            -0.5439846,
+            0.875,
+            -0.1206389,
+            -6.83023563E-06,
+            -1.10837568E-13,
+            1.8595332E-06
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 82,
+        "data": {
+          "size": 0.05,
+          "name": "glue#82",
+          "_c": [
+            -0.5439846,
+            0.5,
+            -0.120638855,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "bearing",
+        "id": 84,
+        "data": {
+          "height": 0.25,
+          "top": 0.125,
+          "bottom": 0.125,
+          "radius": 0.125,
+          "shaftRadius": 0.09375,
+          "useMotor": false,
+          "channel": 1,
+          "freeSpin": true,
+          "velocity": 1000,
+          "torque": 1.0,
+          "inverted": false,
+          "oneway": false,
+          "detent": 0,
+          "auto": false,
+          "forwardSignal": {
+            "type": 1,
+            "key": 63,
+            "message": "",
+            "mouse": 0
+          },
+          "backwardSignal": {
+            "type": 1,
+            "key": 64,
+            "message": "",
+            "mouse": 0
+          },
+          "color": "#FF6E00",
+          "shaftColor": "#505050",
+          "bodyShape": 0,
+          "material": "wod",
+          "shaftMaterial": "stl",
+          "name": "Shoulder_sensor",
+          "_c": [
+            -0.543984652,
+            1.875,
+            -0.12068224,
+            270.019775,
+            0.009876683,
+            0.0
+          ],
+          "_m": {
+            "geareo_python_angle_sensor": "true"
+          }
+        }
+      },
+      {
+        "key": "glue",
+        "id": 85,
+        "data": {
+          "size": 0.05,
+          "name": "glue#85",
+          "_c": [
+            -0.5439846,
+            1.75,
+            -0.120639019,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "spur_gear",
+        "id": 87,
+        "data": {
+          "height": 0.125,
+          "teeth": 19,
+          "skip": 0,
+          "innerRadius": 0.125,
+          "color": "#585858",
+          "material": "stl",
+          "hole": false,
+          "inlay": "spk",
+          "module": 2,
+          "name": "spur_gear#87",
+          "_c": [
+            -0.544038534,
+            1.87510788,
+            -0.43318224,
+            89.98022,
+            180.009888,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 88,
+        "data": {
+          "size": 0.05,
+          "name": "glue#88",
+          "_c": [
+            -0.544027746,
+            1.87508631,
+            -0.37068224,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 93,
+        "data": {
+          "size": 0.05,
+          "name": "glue#93",
+          "_c": [
+            -0.5439846,
+            1.75,
+            -0.120639004,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 94,
+        "data": {
+          "size": 0.05,
+          "name": "glue#94",
+          "_c": [
+            -0.5439846,
+            1.5,
+            -0.120638974,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 101,
+        "data": {
+          "size": 0.05,
+          "name": "glue#101",
+          "_c": [
+            -0.543984652,
+            2.00000024,
+            -0.120639078,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 114,
+        "data": {
+          "size": 0.05,
+          "name": "glue#114",
+          "_c": [
+            -0.16905126,
+            2.187644,
+            -0.3082254,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "bearing",
+        "id": 119,
+        "data": {
+          "height": 0.125,
+          "top": 0.125,
+          "bottom": 0.0,
+          "radius": 0.125,
+          "shaftRadius": 0.03125,
+          "useMotor": false,
+          "channel": 1,
+          "freeSpin": false,
+          "velocity": 1000,
+          "torque": 1.0,
+          "inverted": false,
+          "oneway": false,
+          "detent": 0,
+          "auto": false,
+          "forwardSignal": {
+            "type": 1,
+            "key": 63,
+            "message": "",
+            "mouse": 0
+          },
+          "backwardSignal": {
+            "type": 1,
+            "key": 64,
+            "message": "",
+            "mouse": 0
+          },
+          "color": "#FF6E00",
+          "shaftColor": "#585858",
+          "bodyShape": 0,
+          "material": "wod",
+          "shaftMaterial": "stl",
+          "name": "bearing#119",
+          "_c": [
+            -0.16905497,
+            2.18768716,
+            -0.4332254,
+            359.980225,
+            180.0017,
+            180.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 120,
+        "data": {
+          "size": 0.05,
+          "name": "glue#120",
+          "_c": [
+            -0.16905126,
+            2.187644,
+            -0.3082254,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "worm_gear",
+        "id": 122,
+        "data": {
+          "radius": 0.0625,
+          "teeth": 4,
+          "hole": false,
+          "innerRadius": 0.03125,
+          "inverted": false,
+          "module": 2,
+          "color": "#585858",
+          "material": "stl",
+          "name": "worm_gear#122",
+          "_c": [
+            -0.169054985,
+            1.80018711,
+            -0.433359,
+            -5.00925034E-06,
+            90.0016861,
+            180.019745
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 123,
+        "data": {
+          "size": 0.05,
+          "name": "glue#123",
+          "_c": [
+            -0.16905497,
+            2.00018716,
+            -0.433290064,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "spur_gear",
+        "id": 125,
+        "data": {
+          "height": 0.125,
+          "teeth": 7,
+          "skip": 0,
+          "innerRadius": 0.03125,
+          "color": "#585858",
+          "material": "stl",
+          "hole": false,
+          "inlay": "spk",
+          "module": 2,
+          "name": "spur_gear#125",
+          "_c": [
+            -0.169054955,
+            1.53768706,
+            -0.433449447,
+            0.0197426733,
+            0.00167974376,
+            180.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 126,
+        "data": {
+          "size": 0.05,
+          "name": "glue#126",
+          "_c": [
+            -0.16905497,
+            1.60018706,
+            -0.43342793,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 129,
+        "data": {
+          "size": 0.05,
+          "name": "glue#129",
+          "_c": [
+            -0.5439846,
+            1.5,
+            -0.120638974,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 130,
+        "data": {
+          "size": 0.05,
+          "name": "glue#130",
+          "_c": [
+            -0.5439846,
+            1.25,
+            -0.120638944,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 133,
+        "data": {
+          "size": 0.05,
+          "name": "glue#133",
+          "_c": [
+            -0.5439846,
+            1.25,
+            -0.120638944,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 134,
+        "data": {
+          "size": 0.05,
+          "name": "glue#134",
+          "_c": [
+            -0.5439846,
+            1.375,
+            -0.120638959,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "bearing",
+        "id": 136,
+        "data": {
+          "height": 0.25,
+          "top": 0.125,
+          "bottom": 0.0,
+          "radius": 0.25,
+          "shaftRadius": 0.03125,
+          "useMotor": true,
+          "channel": 1,
+          "freeSpin": false,
+          "velocity": 3000,
+          "torque": 2.0,
+          "inverted": false,
+          "oneway": false,
+          "detent": 0,
+          "auto": false,
+          "forwardSignal": {
+            "type": 0,
+            "key": 0,
+            "message": "",
+            "mouse": 0
+          },
+          "backwardSignal": {
+            "type": 0,
+            "key": 0,
+            "message": "",
+            "mouse": 0
+          },
+          "color": "#FF6E00",
+          "shaftColor": "#585858",
+          "bodyShape": 1,
+          "material": "wod",
+          "shaftMaterial": "stl",
+          "name": "Shoulder_motor",
+          "_c": [
+            -0.543984532,
+            1.5,
+            -0.120638989,
+            270.0,
+            270.0,
+            0.0
+          ],
+          "_m": {
+            "geareo_python_stepper": "true",
+            "geareo_python_stepper_torque_scale": "4"
+          }
+        }
+      },
+      {
+        "key": "glue",
+        "id": 137,
+        "data": {
+          "size": 0.05,
+          "name": "glue#137",
+          "_c": [
+            -0.543984532,
+            1.625,
+            -0.120639019,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 138,
+        "data": {
+          "size": 0.05,
+          "name": "glue#138",
+          "_c": [
+            -0.543984532,
+            1.375,
+            -0.120638959,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "worm_gear",
+        "id": 140,
+        "data": {
+          "radius": 0.1875,
+          "teeth": 3,
+          "hole": false,
+          "innerRadius": 0.03125,
+          "inverted": false,
+          "module": 2,
+          "color": "#585858",
+          "material": "stl",
+          "name": "worm_gear#140",
+          "_c": [
+            -0.1439845,
+            1.49999988,
+            -0.120639011,
+            284.999969,
+            6.59746547E-06,
+            270.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 141,
+        "data": {
+          "size": 0.05,
+          "name": "glue#141",
+          "_c": [
+            -0.293984532,
+            1.5,
+            -0.120639,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 145,
+        "data": {
+          "size": 0.05,
+          "name": "glue#145",
+          "_c": [
+            -0.543941557,
+            1.87491369,
+            0.129317746,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "cylinder",
+        "id": 153,
+        "data": {
+          "segments": 24,
+          "snapPoint": 4,
+          "height": 0.125,
+          "topRadius": 0.125,
+          "bottomRadius": 0.125,
+          "color": "#FF6E00",
+          "material": "wod",
+          "name": "cylinder#153",
+          "_c": [
+            -1.73148477,
+            1.87489212,
+            -0.1204773,
+            90.0,
+            270.0099,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 154,
+        "data": {
+          "size": 0.05,
+          "name": "glue#154",
+          "_c": [
+            -1.16898477,
+            1.874892,
+            -0.1205745,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "bearing",
+        "id": 159,
+        "data": {
+          "height": 0.25,
+          "top": 0.125,
+          "bottom": 0.125,
+          "radius": 0.125,
+          "shaftRadius": 0.09375,
+          "useMotor": false,
+          "channel": 1,
+          "freeSpin": true,
+          "velocity": 1000,
+          "torque": 1.0,
+          "inverted": false,
+          "oneway": false,
+          "detent": 0,
+          "auto": false,
+          "forwardSignal": {
+            "type": 1,
+            "key": 63,
+            "message": "",
+            "mouse": 0
+          },
+          "backwardSignal": {
+            "type": 1,
+            "key": 64,
+            "message": "",
+            "mouse": 0
+          },
+          "color": "#505050",
+          "shaftColor": "#505050",
+          "bodyShape": 0,
+          "material": "wod",
+          "shaftMaterial": "stl",
+          "name": "Elbow_sensor",
+          "_c": [
+            -1.91898489,
+            1.87489212,
+            -0.120444871,
+            1.36603785E-05,
+            270.0099,
+            90.0
+          ],
+          "_m": {
+            "geareo_python_angle_sensor": "true"
+          }
+        }
+      },
+      {
+        "key": "glue",
+        "id": 160,
+        "data": {
+          "size": 0.05,
+          "name": "glue#160",
+          "_c": [
+            -1.79398489,
+            1.87489212,
+            -0.120466463,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "spur_gear",
+        "id": 162,
+        "data": {
+          "height": 0.125,
+          "teeth": 11,
+          "skip": 0,
+          "innerRadius": 0.06257044,
+          "color": "#585858",
+          "material": "stl",
+          "hole": false,
+          "inlay": "spk",
+          "module": 2,
+          "name": "spur_gear#162",
+          "_c": [
+            -1.918931,
+            1.87489212,
+            0.192055166,
+            75.0,
+            90.00991,
+            90.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 163,
+        "data": {
+          "size": 0.05,
+          "name": "glue#163",
+          "_c": [
+            -1.91894174,
+            1.87489212,
+            0.129555151,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 166,
+        "data": {
+          "size": 0.05,
+          "name": "glue#166",
+          "_c": [
+            -2.043985,
+            1.874892,
+            -0.1204233,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "bearing",
+        "id": 179,
+        "data": {
+          "height": 0.125,
+          "top": 0.125,
+          "bottom": 0.0,
+          "radius": 0.125,
+          "shaftRadius": 0.03125,
+          "useMotor": false,
+          "channel": 1,
+          "freeSpin": false,
+          "velocity": 1000,
+          "torque": 1.0,
+          "inverted": false,
+          "oneway": false,
+          "detent": 0,
+          "auto": false,
+          "forwardSignal": {
+            "type": 1,
+            "key": 63,
+            "message": "",
+            "mouse": 0
+          },
+          "backwardSignal": {
+            "type": 1,
+            "key": 64,
+            "message": "",
+            "mouse": 0
+          },
+          "color": "#FF6E00",
+          "shaftColor": "#585858",
+          "bodyShape": 0,
+          "material": "wod",
+          "shaftMaterial": "stl",
+          "name": "bearing#179",
+          "_c": [
+            -2.10646343,
+            2.187392,
+            0.1920875,
+            4.82967971E-06,
+            4.82967835E-06,
+            270.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "worm_gear",
+        "id": 185,
+        "data": {
+          "radius": 0.125,
+          "teeth": 3,
+          "hole": false,
+          "innerRadius": 0.03125,
+          "inverted": false,
+          "module": 2,
+          "color": "#585858",
+          "material": "stl",
+          "name": "worm_gear#185",
+          "_c": [
+            -1.76896334,
+            2.187392,
+            0.192087442,
+            75.000206,
+            180.000015,
+            90.00006
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 186,
+        "data": {
+          "size": 0.05,
+          "name": "glue#186",
+          "_c": [
+            -1.91896343,
+            2.187392,
+            0.192087486,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 188,
+        "data": {
+          "size": 0.0625,
+          "name": "glue#188",
+          "_c": [
+            -2.14270067,
+            2.25771952,
+            0.06708749,
+            89.98022,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "spur_gear",
+        "id": 191,
+        "data": {
+          "height": 0.125,
+          "teeth": 11,
+          "skip": 0,
+          "innerRadius": 0.03125,
+          "color": "#585858",
+          "material": "stl",
+          "hole": false,
+          "inlay": "spk",
+          "module": 2,
+          "name": "spur_gear#191",
+          "_c": [
+            -1.55646336,
+            2.187392,
+            0.192087516,
+            75.000145,
+            179.999863,
+            89.9998856
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 192,
+        "data": {
+          "size": 0.05,
+          "name": "glue#192",
+          "_c": [
+            -1.61896336,
+            2.187392,
+            0.1920875,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "bearing",
+        "id": 196,
+        "data": {
+          "height": 0.25,
+          "top": 0.125,
+          "bottom": 0.0,
+          "radius": 0.125,
+          "shaftRadius": 0.03125,
+          "useMotor": true,
+          "channel": 1,
+          "freeSpin": false,
+          "velocity": 3000,
+          "torque": 2.0,
+          "inverted": false,
+          "oneway": false,
+          "detent": 0,
+          "auto": false,
+          "forwardSignal": {
+            "type": 0,
+            "key": 0,
+            "message": "",
+            "mouse": 0
+          },
+          "backwardSignal": {
+            "type": 0,
+            "key": 0,
+            "message": "",
+            "mouse": 0
+          },
+          "color": "#FF6E00",
+          "shaftColor": "#585858",
+          "bodyShape": 1,
+          "material": "wod",
+          "shaftMaterial": "stl",
+          "name": "Elbow_motor",
+          "_c": [
+            -1.54398477,
+            1.87489212,
+            -0.120509677,
+            90.0,
+            0.009910488,
+            0.0
+          ],
+          "_m": {
+            "geareo_python_stepper": "true",
+            "geareo_python_stepper_torque_scale": "4"
+          }
+        }
+      },
+      {
+        "key": "glue",
+        "id": 197,
+        "data": {
+          "size": 0.05,
+          "name": "glue#197",
+          "_c": [
+            -1.66898477,
+            1.87489212,
+            -0.1204881,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "cylinder",
+        "id": 199,
+        "data": {
+          "segments": 24,
+          "snapPoint": 4,
+          "height": 0.25,
+          "topRadius": 0.125,
+          "bottomRadius": 0.125,
+          "color": "#FF6E00",
+          "material": "wod",
+          "name": "cylinder#199",
+          "_c": [
+            -1.29398477,
+            1.874892,
+            -0.120552912,
+            90.0,
+            90.00991,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 200,
+        "data": {
+          "size": 0.05,
+          "name": "glue#200",
+          "_c": [
+            -1.41898477,
+            1.874892,
+            -0.120531291,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "worm_gear",
+        "id": 202,
+        "data": {
+          "radius": 0.125,
+          "teeth": 2,
+          "hole": false,
+          "innerRadius": 0.03125,
+          "inverted": false,
+          "module": 2,
+          "color": "#585858",
+          "material": "stl",
+          "name": "worm_gear#202",
+          "_c": [
+            -1.54392421,
+            1.87489223,
+            0.22949034,
+            329.999969,
+            270.0099,
+            270.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 203,
+        "data": {
+          "size": 0.05,
+          "name": "glue#203",
+          "_c": [
+            -1.5439415,
+            1.87489212,
+            0.129490331,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "brace",
+        "id": 207,
+        "data": {
+          "size": 0.125,
+          "brace": 0,
+          "color": "#505050",
+          "name": "brace#207",
+          "_c": [
+            -0.169049412,
+            2.18762231,
+            -0.2457254,
+            89.98022,
+            0.00427077245,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 208,
+        "data": {
+          "size": 0.05,
+          "name": "glue#208",
+          "_c": [
+            -0.16905126,
+            2.187644,
+            -0.3082254,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "brace",
+        "id": 209,
+        "data": {
+          "size": 0.125,
+          "brace": 207,
+          "color": "#505050",
+          "name": "brace#209",
+          "_c": [
+            -0.543984652,
+            2.06250024,
+            -0.1206175,
+            2.98670711E-05,
+            90.0098648,
+            0.019783726
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 210,
+        "data": {
+          "size": 0.05,
+          "name": "glue#210",
+          "_c": [
+            -0.5439847,
+            2.00000024,
+            -0.120639086,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "brace",
+        "id": 212,
+        "data": {
+          "size": 0.125,
+          "brace": 0,
+          "color": "#505050",
+          "name": "brace#212",
+          "_c": [
+            -2.10646343,
+            2.187392,
+            0.00458750874,
+            90.0,
+            180.000015,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 213,
+        "data": {
+          "size": 0.05,
+          "name": "glue#213",
+          "_c": [
+            -2.10646343,
+            2.187392,
+            0.06708751,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "brace",
+        "id": 214,
+        "data": {
+          "size": 0.125,
+          "brace": 212,
+          "color": "#505050",
+          "name": "brace#214",
+          "_c": [
+            -2.106485,
+            1.874892,
+            -0.120412491,
+            90.0,
+            270.0099,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 215,
+        "data": {
+          "size": 0.05,
+          "name": "glue#215",
+          "_c": [
+            -2.043985,
+            1.874892,
+            -0.120423287,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 220,
+        "data": {
+          "size": 0.05,
+          "name": "glue#220",
+          "_c": [
+            -1.919028,
+            1.87489212,
+            -0.370444864,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 226,
+        "data": {
+          "size": 0.05,
+          "name": "glue#226",
+          "_c": [
+            -2.543985,
+            1.87489212,
+            -0.120337218,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 238,
+        "data": {
+          "size": 0.05,
+          "name": "glue#238",
+          "_c": [
+            -3.043985,
+            1.87489212,
+            -0.120250829,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "grabber",
+        "id": 240,
+        "data": {
+          "width": 0.5,
+          "depth": 0.25,
+          "mode": 0,
+          "channel": 1,
+          "signal": {
+            "type": 2,
+            "key": 0,
+            "message": "arm_release",
+            "mouse": 0
+          },
+          "name": "Tip grabber",
+          "_c": [
+            -3.231485,
+            1.87489212,
+            -0.120218426,
+            90.0,
+            270.0099,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 241,
+        "data": {
+          "size": 0.05,
+          "name": "glue#241",
+          "_c": [
+            -3.168985,
+            1.87489212,
+            -0.120229229,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "brace",
+        "id": 251,
+        "data": {
+          "size": 0.125,
+          "brace": 0,
+          "color": "#505050",
+          "name": "brace#251",
+          "_c": [
+            -0.543930769,
+            1.87489212,
+            0.191817746,
+            89.98022,
+            0.009875772,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 252,
+        "data": {
+          "size": 0.05,
+          "name": "glue#252",
+          "_c": [
+            -0.543941557,
+            1.87491369,
+            0.129317746,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "brace",
+        "id": 253,
+        "data": {
+          "size": 0.125,
+          "brace": 251,
+          "color": "#505050",
+          "name": "brace#253",
+          "_c": [
+            -1.10645247,
+            1.87489212,
+            0.0669146851,
+            90.0,
+            180.0099,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "brace",
+        "id": 255,
+        "data": {
+          "size": 0.125,
+          "brace": 253,
+          "color": "#505050",
+          "name": "brace#255",
+          "_c": [
+            -1.10648477,
+            1.874892,
+            -0.120585352,
+            90.0,
+            90.00991,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 256,
+        "data": {
+          "size": 0.05,
+          "name": "glue#256",
+          "_c": [
+            -1.16898477,
+            1.874892,
+            -0.120574534,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "brace",
+        "id": 258,
+        "data": {
+          "size": 0.125,
+          "brace": 0,
+          "color": "#505050",
+          "name": "brace#258",
+          "_c": [
+            -1.91903877,
+            1.87489212,
+            -0.432944864,
+            89.98022,
+            180.009872,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 259,
+        "data": {
+          "size": 0.05,
+          "name": "glue#259",
+          "_c": [
+            -1.919028,
+            1.87489212,
+            -0.370444864,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "brace",
+        "id": 260,
+        "data": {
+          "size": 0.125,
+          "brace": 258,
+          "color": "#505050",
+          "name": "brace#260",
+          "_c": [
+            -2.48151731,
+            1.87489212,
+            -0.307847977,
+            90.0,
+            0.009903774,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "brace",
+        "id": 262,
+        "data": {
+          "size": 0.125,
+          "brace": 260,
+          "color": "#505050",
+          "name": "brace#262",
+          "_c": [
+            -2.481485,
+            1.87489212,
+            -0.120348059,
+            90.0,
+            90.0099,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 263,
+        "data": {
+          "size": 0.05,
+          "name": "glue#263",
+          "_c": [
+            -2.543985,
+            1.87489212,
+            -0.120337263,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "brace",
+        "id": 265,
+        "data": {
+          "size": 0.125,
+          "brace": 262,
+          "color": "#505050",
+          "name": "brace#265",
+          "_c": [
+            -3.106485,
+            1.87489212,
+            -0.120240018,
+            90.0,
+            90.00989,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "glue",
+        "id": 266,
+        "data": {
+          "size": 0.05,
+          "name": "glue#266",
+          "_c": [
+            -3.168985,
+            1.87489212,
+            -0.120229222,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "circuit",
+        "id": 268,
+        "data": {
+          "circuitId": "",
+          "speed": 10,
+          "transmitter": {
+            "mode": 0,
+            "range": 0.5,
+            "offset": 0.0,
+            "targets": null
+          },
+          "channel": 1,
+          "lastId": 0,
+          "name": "Transfer controller",
+          "_c": [
+            0.35,
+            0.125,
+            0.57,
+            0,
+            0,
+            0
+          ],
+          "_m": {
+            "geareo_python_script": "pick_and_place_demo.py"
+          },
+          "bridge": [],
+          "isStatic": true
+        }
+      },
+      {
+        "key": "button",
+        "id": 269,
+        "data": {
+          "width": 0.22,
+          "height": 0.1,
+          "depth": 0.16,
+          "color": "#F07440",
+          "draggable": false,
+          "channel": 1,
+          "signal": {
+            "type": 2,
+            "key": 0,
+            "message": "arm_transfer",
+            "mouse": 0
+          },
+          "transmitter": {
+            "mode": 0,
+            "range": 0.5,
+            "offset": 0.0,
+            "targets": null
+          },
+          "name": "Transfer box",
+          "_c": [
+            0.35,
+            0.15,
+            0.99,
+            0,
+            0,
+            0
+          ],
+          "_m": {},
+          "isStatic": true
+        }
+      },
+      {
+        "key": "box",
+        "id": 270,
+        "data": {
+          "width": 0.875,
+          "height": 0.125,
+          "depth": 0.875,
+          "color": "#28778C",
+          "material": "stl",
+          "isStatic": true,
+          "name": "Tray A floor",
+          "_c": [
+            -2.5439846,
+            0.0625,
+            -0.120638818,
+            0,
+            0,
+            0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "box",
+        "id": 271,
+        "data": {
+          "width": 0.125,
+          "height": 0.125,
+          "depth": 0.875,
+          "color": "#28778C",
+          "material": "stl",
+          "isStatic": true,
+          "name": "Tray A left",
+          "_c": [
+            -2.9189846,
+            0.1875,
+            -0.120638818,
+            0,
+            0,
+            0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "box",
+        "id": 272,
+        "data": {
+          "width": 0.125,
+          "height": 0.125,
+          "depth": 0.875,
+          "color": "#28778C",
+          "material": "stl",
+          "isStatic": true,
+          "name": "Tray A right",
+          "_c": [
+            -2.1689846,
+            0.1875,
+            -0.120638818,
+            0,
+            0,
+            0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "box",
+        "id": 273,
+        "data": {
+          "width": 0.625,
+          "height": 0.125,
+          "depth": 0.125,
+          "color": "#28778C",
+          "material": "stl",
+          "isStatic": true,
+          "name": "Tray A front",
+          "_c": [
+            -2.5439846,
+            0.1875,
+            -0.495638818,
+            0,
+            0,
+            0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "box",
+        "id": 274,
+        "data": {
+          "width": 0.625,
+          "height": 0.125,
+          "depth": 0.125,
+          "color": "#28778C",
+          "material": "stl",
+          "isStatic": true,
+          "name": "Tray A back",
+          "_c": [
+            -2.5439846,
+            0.1875,
+            0.254361182,
+            0,
+            0,
+            0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "box",
+        "id": 275,
+        "data": {
+          "width": 0.25,
+          "height": 0.25,
+          "depth": 0.25,
+          "color": "#FFD869",
+          "material": "wod",
+          "isStatic": false,
+          "name": "Transfer box",
+          "_c": [
+            -2.5439846,
+            0.25,
+            -0.120638818,
+            0,
+            0,
+            0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "box",
+        "id": 276,
+        "data": {
+          "width": 0.875,
+          "height": 0.125,
+          "depth": 0.875,
+          "color": "#9B571D",
+          "material": "stl",
+          "isStatic": true,
+          "name": "Tray B floor",
+          "_c": [
+            -1.8822458127177164,
+            0.0625,
+            1.3656508329547885,
+            0,
+            0,
+            0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "box",
+        "id": 277,
+        "data": {
+          "width": 0.125,
+          "height": 0.125,
+          "depth": 0.875,
+          "color": "#9B571D",
+          "material": "stl",
+          "isStatic": true,
+          "name": "Tray B left",
+          "_c": [
+            -2.2572458127177164,
+            0.1875,
+            1.3656508329547885,
+            0,
+            0,
+            0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "box",
+        "id": 278,
+        "data": {
+          "width": 0.125,
+          "height": 0.125,
+          "depth": 0.875,
+          "color": "#9B571D",
+          "material": "stl",
+          "isStatic": true,
+          "name": "Tray B right",
+          "_c": [
+            -1.5072458127177164,
+            0.1875,
+            1.3656508329547885,
+            0,
+            0,
+            0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "box",
+        "id": 279,
+        "data": {
+          "width": 0.625,
+          "height": 0.125,
+          "depth": 0.125,
+          "color": "#9B571D",
+          "material": "stl",
+          "isStatic": true,
+          "name": "Tray B front",
+          "_c": [
+            -1.8822458127177164,
+            0.1875,
+            0.9906508329547885,
+            0,
+            0,
+            0
+          ],
+          "_m": {}
+        }
+      },
+      {
+        "key": "box",
+        "id": 280,
+        "data": {
+          "width": 0.625,
+          "height": 0.125,
+          "depth": 0.125,
+          "color": "#9B571D",
+          "material": "stl",
+          "isStatic": true,
+          "name": "Tray B back",
+          "_c": [
+            -1.8822458127177164,
+            0.1875,
+            1.7406508329547885,
+            0,
+            0,
+            0
+          ],
+          "_m": {}
+        }
+      }
+    ]
+  },
+  "camera": {
+    "px": -1.38,
+    "py": 0.76,
+    "pz": 0.45,
+    "rx": 34.0,
+    "ry": 212.0,
+    "rz": 1.169173E-06,
+    "zoom": 3.5
+  },
+  "settings": {
+    "data": {
+      "advanced": true,
+      "scene": "",
+      "collisionDetectionMode": 2,
+      "physicsSteps": 6,
+      "dynamicPhysicsStep": false,
+      "limitless": false,
+      "handleGrid": 0.125,
+      "moveGrid": 0.125,
+      "rotateGrid": 15.0
+    }
+  },
+  "hub": {
+    "lastId": 1,
+    "channels": [
+      {
+        "id": 1,
+        "name": "global",
+        "color": "#FFE1B6",
+        "keyboard": true,
+        "global": false,
+        "isLocked": false
+      }
+    ],
+    "circuits": []
+  },
+  "selector": {
+    "items": []
+  }
+}

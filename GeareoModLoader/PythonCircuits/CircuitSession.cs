@@ -13,10 +13,10 @@ namespace GeareoPython;
 internal sealed record ButtonAddress(string Channel, string Signal);
 internal sealed record ButtonValue(string Channel, string Signal, bool Down);
 internal sealed record InputValue(string Channel, string Signal, bool Down, bool Pressed);
-internal sealed record MotorCommand(string Part, float? Speed, bool? Locked, float? Target);
+internal sealed record MotorCommand(string Part, float? Speed, bool? Locked, float? Target, float? Velocity);
 internal sealed record WorkerReply(List<ButtonAddress>? Watch, List<ButtonValue>? Buttons,
     List<ButtonAddress>? Pulses, List<MotorCommand>? Motors, string? Error);
-internal sealed record Snapshot(float Dt, List<InputValue> Inputs, Dictionary<string, float> Angles);
+internal sealed record Snapshot(float Dt, List<InputValue> Inputs, Dictionary<string, float> Angles, Dictionary<string, bool> Grabbers);
 
 internal sealed class CircuitSession : IDisposable
 {
@@ -35,6 +35,7 @@ internal sealed class CircuitSession : IDisposable
     private readonly ProjectSim projectSim;
     private readonly HubSim hub;
     private readonly Dictionary<ButtonAddress, Input> inputs = new();
+    private readonly Dictionary<string, GrabberPartSim> grabbers = new(StringComparer.Ordinal);
     private readonly Dictionary<int, HubReceiver> receivers = new();
     private readonly Dictionary<ButtonAddress, Endpoint> endpoints = new();
     private readonly Dictionary<ButtonAddress, bool> held = new();
@@ -136,7 +137,7 @@ internal sealed class CircuitSession : IDisposable
                     .ToDictionary(pair => pair.Key, pair => pair.Value.Angle);
                 var snapshot = new Snapshot(elapsed, inputs.Select(pair =>
                     new InputValue(pair.Key.Channel, pair.Key.Signal, pair.Value.Down, pair.Value.Pressed)).ToList(),
-                    angles);
+                    angles, grabbers.ToDictionary(pair => pair.Key, pair => pair.Value.joints?.Count > 0));
                 foreach (var input in inputs.Values)
                     input.Pressed = false;
                 elapsed = 0;
@@ -175,6 +176,14 @@ internal sealed class CircuitSession : IDisposable
         {
             Fail(ex.ToString());
         }
+    }
+
+    internal void RegisterGrabber(GrabberPartSim grabber)
+    {
+        if (grabber.part.project.Pointer != part.project.Pointer)
+            return;
+        grabbers.TryAdd(grabber.part.name.value, grabber);
+        grabbers.TryAdd("id:" + (ulong)grabber.part.id, grabber);
     }
 
     private static async Task<string?> Exchange(Process worker, string snapshot)

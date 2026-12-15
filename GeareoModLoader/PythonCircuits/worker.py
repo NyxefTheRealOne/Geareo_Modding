@@ -16,6 +16,7 @@ class Circuit:
         self.watches = set()
         self.inputs = {}
         self.angles = {}
+        self.grabbers = {}
         self.buttons = {}
         self.pulses = set()
         self.motors = {}
@@ -80,6 +81,12 @@ class Stepper:
     def set_rotation_lock(self, locked=True):
         self._command("Locked", bool(locked))
 
+    def set_velocity(self, degrees_per_second):
+        velocity = float(degrees_per_second)
+        if not math.isfinite(velocity) or abs(velocity) > 3600:
+            raise ValueError("Velocity must be between -3600 and 3600 degrees per second")
+        self._command("Velocity", velocity)
+
     def set_target_angle(self, degrees):
         target = float(degrees)
         if not math.isfinite(target) or abs(target) > 1_000_000:
@@ -102,6 +109,7 @@ def main(path):
     api.press = circuit.press
     api.set_button = circuit.set_button
     api.stepper = Stepper
+    api.is_grabbing = lambda part: circuit.grabbers.get(str(part), False)
     sys.modules[api.__name__] = api
     script = runpy.run_path(path)
     tick = script.get("tick")
@@ -115,6 +123,7 @@ def main(path):
             for item in snapshot["Inputs"]
         }
         circuit.angles = snapshot["Angles"]
+        circuit.grabbers = snapshot.get("Grabbers", {})
         tick(snapshot["Dt"])
         send(circuit.reply())
 

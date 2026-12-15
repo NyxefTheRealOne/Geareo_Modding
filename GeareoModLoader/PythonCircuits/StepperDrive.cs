@@ -7,10 +7,14 @@ namespace GeareoPython;
 internal sealed class StepperDrive
 {
     private readonly HingeJoint joint;
+    private readonly bool readOnly;
     private readonly float force;
+    private readonly Vector3 sensorReference;
+    private readonly Vector3 connectedReference;
     private float? previousAngle;
     private float speed = 180f;
     private float? target;
+    private float? velocity;
     private float? lockedAngle;
 
     public IntPtr PartPointer { get; }
@@ -21,9 +25,23 @@ internal sealed class StepperDrive
     public float Angle { get; private set; }
     public bool HasAngle => previousAngle.HasValue;
 
-    public StepperDrive(BearingPartSim sim)
+    public StepperDrive(BearingPartSim sim, bool readOnly)
     {
         joint = sim.joint;
+        this.readOnly = readOnly;
+        if (readOnly)
+        {
+            // Compare both sides of the bearing in the same frame so rotation
+            // of the entire arm never registers as joint movement.
+            Vector3 axis = joint.axis.normalized;
+            Vector3 other = Mathf.Abs(Vector3.Dot(axis, Vector3.up)) < 0.9f
+                ? Vector3.up : Vector3.right;
+            sensorReference = Vector3.Cross(axis, other).normalized;
+            Vector3 worldReference = joint.transform.TransformDirection(sensorReference);
+            connectedReference = joint.connectedBody
+                ? joint.connectedBody.transform.InverseTransformDirection(worldReference)
+                : worldReference;
+        }
         var part = sim.part;
         var scaleSetting = PythonCircuitsMod.ReadSetting(part, PythonCircuitsMod.StepperTorqueScaleKey);
         float torqueScale = float.TryParse(scaleSetting, NumberStyles.Float, CultureInfo.InvariantCulture,
@@ -38,17 +56,24 @@ internal sealed class StepperDrive
         Name = part.name.value;
         Id = "id:" + (ulong)part.id;
         target = 0f;
-        PythonCircuitsMod.Logger.LogInfo($"Stepper ready: {Name} ({Id}).");
+        PythonCircuitsMod.Logger.LogInfo($"{(readOnly ? "Angle sensor" : "Stepper")} ready: {Name} ({Id}).");
         if (torqueScale > 1f)
             PythonCircuitsMod.Logger.LogDebug($"Stepper {Name} drive torque: {force:G4} ({torqueScale:G4}×).");
     }
 
     public void Apply(MotorCommand command)
     {
+        if (readOnly)
+            return;
         if (command.Speed is float requestedSpeed && float.IsFinite(requestedSpeed))
             speed = Math.Clamp(requestedSpeed, 0, 3600);
         if (command.Target is float requestedTarget && float.IsFinite(requestedTarget))
+        {
             target = Math.Clamp(requestedTarget, -1_000_000, 1_000_000);
+            velocity = null;
+        }
+        if (command.Velocity is float requestedVelocity && float.IsFinite(requestedVelocity))
+            velocity = Math.Clamp(requestedVelocity, -3600, 3600);
         if (command.Locked == true)
             lockedAngle ??= Angle;
         else if (command.Locked == false)
@@ -59,7 +84,7 @@ internal sealed class StepperDrive
     {
         if (!joint)
             return;
-        float current = joint.angle;
+        float current = readOnly ? MeasureSensorAngle() : joint.angle;
         if (!float.IsFinite(current))
             return;
         if (previousAngle is float previous)
@@ -72,14 +97,32 @@ internal sealed class StepperDrive
             Angle += change;
         }
         previousAngle = current;
+        if (readOnly)
+        {
+            joint.useMotor = false;
+            joint.useSpring = false;
+            return;
+        }
         float error = (lockedAngle ?? target ?? Angle) - Angle;
         float limit = lockedAngle.HasValue ? Math.Max(90, speed) : speed;
         var motor = joint.motor;
-        motor.targetVelocity = Math.Abs(error) < 0.05f ? 0f : Math.Clamp(8 * error, -limit, limit);
+        motor.targetVelocity = !lockedAngle.HasValue && velocity.HasValue
+            ? velocity.Value
+            : Math.Abs(error) < 0.05f ? 0f : Math.Clamp(8 * error, -limit, limit);
         motor.force = force;
         motor.freeSpin = false;
         joint.useSpring = false;
         joint.motor = motor;
         joint.useMotor = true;
+    }
+
+    private float MeasureSensorAngle()
+    {
+        Vector3 worldReference = joint.connectedBody
+            ? joint.connectedBody.transform.TransformDirection(connectedReference)
+            : connectedReference;
+        Vector3 relative = joint.transform.InverseTransformDirection(worldReference);
+        Vector3 axis = joint.axis.normalized;
+        return Vector3.SignedAngle(sensorReference, Vector3.ProjectOnPlane(relative, axis), axis);
     }
 }
