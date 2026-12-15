@@ -6,11 +6,9 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 
 namespace GeareoModLoader;
-
 internal sealed record RepositoryMod(string Id, string Name, string Version, string Creator,
     string Description, string Package, string Sha256, string? Cover);
 internal sealed record LoaderRelease(string Tag, string Url, string Sha256);
-
 internal static class ModRepository
 {
     internal const string Repository = "NyxefTheRealOne/Geareo_Modding";
@@ -54,7 +52,6 @@ internal static class ModRepository
             if (archive.Entries.Count > 256 || archive.Entries.Any(entry => entry.Length > PackageLimit) ||
                 archive.Entries.Sum(entry => entry.Length) > PackageLimit)
                 throw new InvalidDataException("The mod package is too large.");
-            // Extract to a new directory. The framework rejects entries that escape it.
             archive.ExtractToDirectory(staging);
             var manifest = ModLibrary.ReadManifest(staging);
             if (manifest.Id != mod.Id || manifest.Version != mod.Version)
