@@ -40,24 +40,11 @@ internal static class ModRepository
 
     internal static async Task Install(RepositoryMod mod, string root)
     {
-        byte[] zip = await Download(Catalog + mod.Id + "/" + mod.Package, PackageLimit).ConfigureAwait(false);
-        Verify(zip, mod.Sha256);
         string destination = Path.Combine(root, mod.Id);
         string staging = Path.Combine(root, ".downloads", Guid.NewGuid().ToString("N"));
-        Directory.CreateDirectory(staging);
         try
         {
-            using var stream = new MemoryStream(zip);
-            using var archive = new ZipArchive(stream);
-            if (archive.Entries.Count > 256 || archive.Entries.Any(entry => entry.Length > PackageLimit) ||
-                archive.Entries.Sum(entry => entry.Length) > PackageLimit)
-                throw new InvalidDataException("The mod package is too large.");
-            archive.ExtractToDirectory(staging);
-            var manifest = ModLibrary.ReadManifest(staging);
-            if (manifest.Id != mod.Id || manifest.Version != mod.Version)
-                throw new InvalidDataException("The package does not match the catalog.");
-            if (mod.Cover is not null && !File.Exists(Path.Combine(staging, "cover.png")))
-                File.WriteAllBytes(Path.Combine(staging, "cover.png"), await LoadCover(mod).ConfigureAwait(false));
+            await StagePackage(mod, staging).ConfigureAwait(false);
             Directory.Move(staging, destination);
         }
         finally
@@ -65,6 +52,62 @@ internal static class ModRepository
             if (Directory.Exists(staging))
                 Directory.Delete(staging, recursive: true);
         }
+    }
+
+    internal static async Task StagePackage(RepositoryMod mod, string staging)
+    {
+        byte[] zip = await Download(Catalog + mod.Id + "/" + mod.Package, PackageLimit).ConfigureAwait(false);
+        Verify(zip, mod.Sha256);
+        using var stream = new MemoryStream(zip);
+        using var archive = new ZipArchive(stream);
+        if (archive.Entries.Count > 256 || archive.Entries.Any(entry => entry.Length > PackageLimit) ||
+            archive.Entries.Sum(entry => entry.Length) > PackageLimit)
+            throw new InvalidDataException("The mod package is too large.");
+        archive.ExtractToDirectory(staging);
+        var manifest = ModLibrary.ReadManifest(staging);
+        if (manifest.Id != mod.Id || manifest.Version != mod.Version)
+            throw new InvalidDataException("The package does not match the catalog.");
+        if (mod.Cover is not null && !File.Exists(Path.Combine(staging, "cover.png")))
+            File.WriteAllBytes(Path.Combine(staging, "cover.png"), await LoadCover(mod).ConfigureAwait(false));
+    }
+
+    internal static bool IsNewer(string candidate, string installed)
+    {
+        if (!TryVersion(candidate, out var next, out var nextPre) ||
+            !TryVersion(installed, out var current, out var currentPre))
+            return false;
+        int order = next.CompareTo(current);
+        if (order != 0)
+            return order > 0;
+        if (nextPre.Length == 0 || currentPre.Length == 0)
+            return nextPre.Length == 0 && currentPre.Length > 0;
+        for (int i = 0; i < Math.Min(nextPre.Length, currentPre.Length); i++)
+        {
+            string left = nextPre[i];
+            string right = currentPre[i];
+            bool leftNumber = left.All(digit => digit is >= '0' and <= '9');
+            bool rightNumber = right.All(digit => digit is >= '0' and <= '9');
+            if (leftNumber && rightNumber)
+                order = left.Length != right.Length ? left.Length.CompareTo(right.Length) : string.CompareOrdinal(left, right);
+            else if (leftNumber != rightNumber)
+                order = leftNumber ? -1 : 1;
+            else
+                order = string.CompareOrdinal(left, right);
+            if (order != 0)
+                return order > 0;
+        }
+        return nextPre.Length > currentPre.Length;
+    }
+
+    private static bool TryVersion(string text, out Version version, out string[] prerelease)
+    {
+        var match = Regex.Match(text, @"\A[vV]?([0-9]+(?:\.[0-9]+){1,3})(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?\z");
+        prerelease = match.Groups[2].Success ? match.Groups[2].Value.Split('.') : Array.Empty<string>();
+        version = new Version();
+        if (!match.Success || !Version.TryParse(match.Groups[1].Value, out var parsed))
+            return false;
+        version = new Version(parsed.Major, parsed.Minor, Math.Max(parsed.Build, 0), Math.Max(parsed.Revision, 0));
+        return true;
     }
 
     internal static async Task<LoaderRelease?> CheckForUpdate()

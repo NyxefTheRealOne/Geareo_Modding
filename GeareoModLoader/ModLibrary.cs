@@ -27,7 +27,7 @@ internal sealed record ModPackage(string Directory, ModManifest Manifest);
 internal sealed record ModSelection(bool Enabled, int? Priority);
 internal sealed record ModStatus(string Message, bool Loaded);
 
-internal sealed class ModLibrary
+internal sealed partial class ModLibrary
 {
     internal const int MinPriority = -999;
     internal const int MaxPriority = 999;
@@ -48,11 +48,12 @@ internal sealed class ModLibrary
     private readonly Dictionary<string, ModSelection> _startupSelections = new(StringComparer.Ordinal);
     private readonly Dictionary<string, ModStatus> _status = new(StringComparer.Ordinal);
     private readonly Dictionary<Guid, string> _entryModules = new();
+    private readonly Dictionary<string, string> _changeErrors = new(StringComparer.Ordinal);
     internal string Root { get; }
     internal string? SettingsError { get; private set; }
     internal IReadOnlyList<ModPackage> Packages { get; private set; } = Array.Empty<ModPackage>();
     internal IReadOnlyList<string> Problems { get; private set; } = Array.Empty<string>();
-    internal bool RestartRequired =>
+    internal bool RestartRequired => Packages.Any(IsPending) ||
         Packages.Any(package => Selection(package).Enabled &&
             (!_attempted.TryGetValue(package.Manifest.Id, out var started) ||
              started.Directory != package.Directory || started.Manifest.Version != package.Manifest.Version ||
@@ -86,6 +87,7 @@ internal sealed class ModLibrary
             _log.LogError(ex);
         }
 
+        ApplyPendingChanges();
         Refresh();
         var enabled = OrderedPackages().Where(package => Selection(package).Enabled).ToArray();
         var owners = new Dictionary<string, ModPackage>(StringComparer.OrdinalIgnoreCase);
@@ -113,7 +115,7 @@ internal sealed class ModLibrary
     internal void Refresh()
     {
         var packages = new List<ModPackage>();
-        var problems = new List<string>();
+        var problems = _changeErrors.Values.ToList();
         try
         {
             Directory.CreateDirectory(Root);
@@ -164,6 +166,8 @@ internal sealed class ModLibrary
             return enabled ? "Enables after restart" : "Disabled";
         if (!enabled)
             return "Disables after restart";
+        if (_attempted[id].Manifest.Version != package.Manifest.Version)
+            return "Version changes after restart";
         if (EffectivePriority(package) != _startupSelections[id].Priority)
             return "Priority changes after restart";
         return status.Message;
@@ -171,12 +175,17 @@ internal sealed class ModLibrary
 
     internal void SetSelection(ModPackage package, bool enabled, int? priority)
     {
-        if (SettingsError is not null)
-            throw new InvalidOperationException(SettingsError);
         var next = new Dictionary<string, ModSelection>(_selection, StringComparer.Ordinal)
         {
             [package.Manifest.Id] = new(enabled, priority)
         };
+        SaveSelections(next);
+    }
+
+    private void SaveSelections(Dictionary<string, ModSelection> next)
+    {
+        if (SettingsError is not null)
+            throw new InvalidOperationException(SettingsError);
         Directory.CreateDirectory(Path.GetDirectoryName(_settingsFile)!);
         string temporary = _settingsFile + ".tmp";
         File.WriteAllText(temporary, JsonSerializer.Serialize(next, Json));
