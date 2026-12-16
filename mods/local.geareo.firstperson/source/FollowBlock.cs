@@ -1,8 +1,6 @@
 using System.Text.Json.Nodes;
 using GRP;
 using HarmonyLib;
-using Newtonsoft.Json.Linq;
-using Rhizomatic.ImUI;
 using UnityEngine;
 
 namespace FirstPerson;
@@ -11,9 +9,8 @@ namespace FirstPerson;
 internal static class FollowBlock
 {
     private const string PartTag = "geareo_first_person_follow";
-    private const string ChannelTag = "geareo_first_person_keyboard_channel";
     private const string Title = "Follow Camera";
-    private const string Hint = "Click in orbit view or use the crosshair prompt on foot. Select its Keyboard channel in the inspector.";
+    private const string Hint = "Click in orbit view or use the crosshair prompt on foot.";
 
     [HarmonyPrefix, HarmonyPatch(typeof(Catalog), nameof(Catalog.OnContext))]
     private static void AddPart(Catalog __instance)
@@ -57,25 +54,6 @@ internal static class FollowBlock
     }
 
     internal static bool Matches(Part part) => part?.metadata?[PartTag]?.ToString() == "true";
-
-    internal static ChannelId KeyboardChannel(CameraPart part)
-    {
-        var hub = part.project.hub;
-        return int.TryParse(part.metadata?[ChannelTag]?.ToString(), out int id)
-            ? id : hub.defaultChannel;
-    }
-
-    [HarmonyPostfix, HarmonyPatch(typeof(CameraPart), nameof(CameraPart.OnExpositorUI))]
-    private static void ChannelField(CameraPart __instance, ImUIBuilder __0)
-    {
-        if (!Matches(__instance))
-            return;
-
-        int before = KeyboardChannel(__instance);
-        int after = ChannelImUIViewExt.Channel(__0, "Keyboard channel", before, Array.Empty<ViewParam>());
-        if (after != before)
-            __instance.metadata[ChannelTag] = new JValue(after);
-    }
 
     [HarmonyPrefix, HarmonyPatch(typeof(CameraSim), nameof(CameraSim.ToggleCamera))]
     private static bool ToggleFollowBlock(CameraSim __instance, CameraPartSim __0)
