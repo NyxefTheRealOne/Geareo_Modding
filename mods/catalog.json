@@ -18,5 +18,15 @@
     "package": "Hydraulics-0.3.1.zip",
     "sha256": "fed058cab7ea8af9db959f7cda554df7ea87772ae5f2d1ea6185f228c1a57382",
     "cover": "cover.png"
+  },
+  {
+    "id": "local.geareo.firstperson",
+    "name": "First Person",
+    "version": "1.2.0",
+    "creator": "Nyxef",
+    "description": "Walk, sprint and jump in running simulations, or orbit a build with the Follow Camera block and its own keyboard channel.",
+    "package": "FirstPerson-1.2.0.zip",
+    "sha256": "a7a29bca2f0181cd8c6f0026c2c6fe4db840f8903224b3647b44c209f3500fd2",
+    "cover": "cover.png"
   }
 ]

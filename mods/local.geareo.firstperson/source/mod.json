@@ -1,0 +1,10 @@
+{
+  "apiVersion": 1,
+  "id": "local.geareo.firstperson",
+  "name": "First Person",
+  "version": "1.2.0",
+  "description": "Walk, sprint and jump in running simulations, or orbit a build with the Follow Camera block and its own keyboard channel.",
+  "assembly": "FirstPerson.dll",
+  "entryType": "FirstPerson.Mod",
+  "creator": "Nyxef"
+}

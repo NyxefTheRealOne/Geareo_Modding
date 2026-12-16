@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(BepInExRoot)/plugins/GeareoModLoader/GeareoModLoader.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/core/BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/core/0Harmony.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/core/Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/Il2CppSystem.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/Core.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/Rhizomatic.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/UnityEngine.UI.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/Unity.InputSystem.dll" Private="false" />
+    <Reference Include="$(BepInExRoot)/interop/Newtonsoft.Json.dll" Private="false" />
+  </ItemGroup>
+</Project>
+
