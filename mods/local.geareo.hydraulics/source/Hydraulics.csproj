@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+  <Import Project="../../../GeareoModLoader/GeareoReferences.props" />
+  <ItemGroup>
+    <Reference Include="$(BepInExRoot)/plugins/GeareoModLoader/GeareoModLoader.dll" Private="false"/>
+    <Reference Include="$(BepInExRoot)/interop/Newtonsoft.Json.dll" Private="false"/>
+    <Reference Include="$(BepInExRoot)/interop/Il2CppSystem.dll" Private="false"/>
+    <Reference Include="$(BepInExRoot)/interop/UnityEngine.ParticleSystemModule.dll" Private="false"/>
+    <Reference Include="$(BepInExRoot)/interop/UnityEngine.PhysicsModule.dll" Private="false"/>
+    <Reference Include="$(BepInExRoot)/interop/Unity.InputSystem.dll" Private="false"/>
+  </ItemGroup>
+</Project>

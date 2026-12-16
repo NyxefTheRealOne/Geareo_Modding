@@ -1,0 +1,10 @@
+{
+  "apiVersion": 1,
+  "id": "local.geareo.hydraulics",
+  "name": "Hydraulics",
+  "version": "0.3.1",
+  "creator": "Nyxef",
+  "description": "Design hydraulic circuits with oil pumps, pipes, hoses, valves, gauges and double-acting pistons.",
+  "assembly": "Hydraulics.dll",
+  "entryType": "Hydraulics.Mod"
+}

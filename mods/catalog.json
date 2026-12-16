@@ -8,5 +8,15 @@
     "package": "PythonCircuits-1.2.3.zip",
     "sha256": "aee791d0b2b55dcdca057d190cff26684c0134bfb1ba438a85aecbe73a342573",
     "cover": "cover.png"
+  },
+  {
+    "id": "local.geareo.hydraulics",
+    "name": "Hydraulics",
+    "version": "0.3.1",
+    "creator": "Nyxef",
+    "description": "Design hydraulic circuits with oil pumps, pipes, hoses, valves, gauges and double-acting pistons.",
+    "package": "Hydraulics-0.3.1.zip",
+    "sha256": "fed058cab7ea8af9db959f7cda554df7ea87772ae5f2d1ea6185f228c1a57382",
+    "cover": "cover.png"
   }
 ]
