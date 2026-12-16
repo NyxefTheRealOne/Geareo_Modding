@@ -35,12 +35,4 @@ internal readonly struct CameraInteraction
         _ => Keyboard.current?[key]?.wasPressedThisFrame == true
     };
 
-    internal bool Held => button switch
-    {
-        SignalMouse.Left => Mouse.current?.leftButton.isPressed == true,
-        SignalMouse.Right => Mouse.current?.rightButton.isPressed == true,
-        SignalMouse.Middle => Mouse.current?.middleButton.isPressed == true,
-        SignalMouse.ScrollUp or SignalMouse.ScrollDown => false,
-        _ => Keyboard.current?[key]?.isPressed == true
-    };
 }

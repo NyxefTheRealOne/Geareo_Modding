@@ -101,15 +101,8 @@ internal static class FollowBlock
     }
 
     [HarmonyPrefix, HarmonyPatch(typeof(CameraSim), nameof(CameraSim.ToggleCamera))]
-    private static bool ToggleFollowBlock(CameraSim __instance, CameraPartSim __0)
-    {
-        if (!Matches(__0?.part))
-        {
-            Mod.ReleaseCustomCamera(__instance.project);
-            return true;
-        }
-        return false;
-    }
+    private static bool ToggleFollowBlock(CameraSim __instance, CameraPartSim __0) =>
+        Mod.ActiveCamera?.Simulation != __instance.project && !Matches(__0?.part);
 
     [HarmonyPrefix, HarmonyPatch(typeof(CameraPartSim), nameof(CameraPartSim.End))]
     private static void OnPartRemoved(CameraPartSim __instance)

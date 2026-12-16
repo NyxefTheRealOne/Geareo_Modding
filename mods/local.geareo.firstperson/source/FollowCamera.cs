@@ -12,7 +12,7 @@ internal sealed class FollowCamera : ControlledCamera
 
     internal CameraPartSim Block { get; }
     internal override ChannelId KeyboardChannel => FollowBlock.KeyboardChannel(part);
-    internal override bool IsValid => Block != null && Block.isActiveAndEnabled && target != null;
+    internal override bool IsValid => Block != null && target != null;
 
     internal FollowCamera(CameraSim sim, CameraPartSim block) : base(sim.project, sim.camera, block.part.project)
     {

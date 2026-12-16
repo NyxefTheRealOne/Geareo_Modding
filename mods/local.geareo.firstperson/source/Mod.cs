@@ -21,7 +21,6 @@ public sealed class Mod : IGeareoMod
     private static TextMeshProUGUI label;
     private static TextMeshProUGUI interactionPrompt;
     private static WalkCamera suspendedWalk;
-    private static CameraInteraction? heldEntryInput;
     internal static ControlledCamera ActiveCamera { get; private set; }
     private static int escapeFrame = -1;
     private static int cameraSwitchFrame = -1;
@@ -82,8 +81,7 @@ public sealed class Mod : IGeareoMod
 
         try
         {
-            bool captured = Application.isFocused && Cursor.lockState == CursorLockMode.Locked;
-            if (!captured)
+            if (!Application.isFocused)
             {
                 ExitCamera();
                 return true;
@@ -101,11 +99,11 @@ public sealed class Mod : IGeareoMod
                 return ActiveCamera == null;
             }
 
+            if (Cursor.lockState != CursorLockMode.Locked)
+                camera.CaptureCursor();
             camera.Tick();
             if (camera is WalkCamera walk)
                 UpdateInteraction(walk);
-            else if (heldEntryInput is { } input && !input.Held)
-                heldEntryInput = null;
             return false;
         }
         catch (Exception ex)
@@ -113,6 +111,36 @@ public sealed class Mod : IGeareoMod
             Fail(ex);
             return true;
         }
+    }
+
+    [HarmonyPostfix, HarmonyPatch(typeof(WorldPointableManager), nameof(WorldPointableManager.GetDown))]
+    private static void IgnoreMiddleClick(ref WorldPointerType __0, ref bool __result)
+    {
+        if (ActiveCamera != null && __0 == WorldPointerType.Middle)
+        {
+            __0 = WorldPointerType.None;
+            __result = false;
+        }
+    }
+
+    [HarmonyPrefix, HarmonyPatch(typeof(OrbitCameraController), nameof(OrbitCameraController.AttachTo))]
+    private static bool BlockObjectFocus(OrbitCameraController __instance) =>
+        ActiveCamera?.Controller != __instance;
+
+    private static void ClearObjectFocus(OrbitCameraController controller)
+    {
+        if (controller.anchor != null)
+            controller._targetPosition_k__BackingField = controller.anchor.position;
+        controller._attachedTo_k__BackingField = null;
+        controller._attachedPosition_k__BackingField = Vector3.zero;
+        controller.startAttachedTo = null;
+        controller.startAttachedPosition = Vector3.zero;
+        controller.isGo = false;
+        controller.isGoRotation = false;
+        controller.isGoZoom = false;
+        controller.isGoZ = false;
+        controller.locked = false;
+        controller.lockedZoom = false;
     }
 
     [HarmonyPrefix, HarmonyPatch(typeof(BackHandler), nameof(BackHandler.Pop))]
@@ -246,47 +274,34 @@ public sealed class Mod : IGeareoMod
             var project = page.viewable.project;
             var channel = KeyboardChannels.EnsureFootChannel(project);
             ReleaseBuiltInCamera(sim.cameraSim);
+            ClearObjectFocus(controller);
             EnterCamera(new WalkCamera(sim, controller, project, channel.id));
         }
         catch (Exception ex) { Fail(ex); }
     }
 
-    internal static void ReleaseCustomCamera(ProjectSim sim)
-    {
-        if (ActiveCamera?.Simulation == sim)
-            ExitCamera();
-    }
-
-    internal static bool TryToggleFollow(CameraSim sim, CameraPartSim block, CameraInteraction? entryInput = null)
+    private static void EnterFollowCamera(CameraSim sim, CameraPartSim block)
     {
         if (failed || page == null || page.sim != sim.project || buttonObject == null || !buttonObject.activeInHierarchy)
-            return false;
+            return;
 
         try
         {
             if (cameraSwitchFrame == Time.frameCount)
-                return true;
-            if (ActiveCamera is FollowCamera follow && follow.Block == block)
+                return;
+            if (ActiveCamera == null)
             {
-                if (heldEntryInput?.Held != true)
-                    LeaveFollowCamera();
-                return true;
+                ReleaseBuiltInCamera(sim);
+                ClearObjectFocus(sim.camera);
             }
-
-            if (ActiveCamera is FollowCamera)
-                LeaveFollowCamera();
-            ReleaseBuiltInCamera(sim);
             var camera = new FollowCamera(sim, block);
             suspendedWalk = ActiveCamera as WalkCamera;
-            heldEntryInput = entryInput;
             cameraSwitchFrame = Time.frameCount;
             EnterCamera(camera);
-            return true;
         }
         catch (Exception ex)
         {
             Fail(ex);
-            return false;
         }
     }
 
@@ -307,7 +322,7 @@ public sealed class Mod : IGeareoMod
         var input = new CameraInteraction(target.part.signal.value);
         SetInteractionPrompt($"[{input.Label}] Enter Follow Camera");
         if (input.Pressed)
-            TryToggleFollow(cameraSim, target, input);
+            EnterFollowCamera(cameraSim, target);
     }
 
     private static void SetInteractionPrompt(string text)
@@ -332,7 +347,7 @@ public sealed class Mod : IGeareoMod
         var ray = cameraSim.camera.cam.ScreenPointToRay(mouse.position.ReadValue());
         var target = FindFollowBlock(cameraSim, ray, 1000f);
         if (target != null)
-            TryToggleFollow(cameraSim, target);
+            EnterFollowCamera(cameraSim, target);
     }
 
     private static CameraPartSim FindFollowBlock(CameraSim cameraSim, Ray ray, float reach)
@@ -397,7 +412,6 @@ public sealed class Mod : IGeareoMod
 
         var walk = suspendedWalk;
         suspendedWalk = null;
-        heldEntryInput = null;
         follow.Restore();
         cameraSwitchFrame = Time.frameCount;
         EnterCamera(walk);
@@ -414,7 +428,6 @@ public sealed class Mod : IGeareoMod
         previous.Restore();
         suspendedWalk?.Restore();
         suspendedWalk = null;
-        heldEntryInput = null;
         SetInteractionPrompt(null);
         if (label != null)
             label.text = "FPS";
