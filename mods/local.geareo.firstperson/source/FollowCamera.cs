@@ -11,14 +11,13 @@ internal sealed class FollowCamera : ControlledCamera
     private float distance;
 
     internal CameraPartSim Block { get; }
-    internal override ChannelId KeyboardChannel { get; }
+    internal override ChannelId KeyboardChannel => FollowBlock.KeyboardChannel(part);
     internal override bool IsValid => Block != null && Block.isActiveAndEnabled && target != null;
 
     internal FollowCamera(CameraSim sim, CameraPartSim block) : base(sim.project, sim.camera, block.part.project)
     {
         Block = block;
         part = block.part;
-        KeyboardChannel = KeyboardChannels.EnsureFootChannel(part.project).id;
         target = block.visual != null ? block.visual.transform : block.transform;
         float configured = Mathf.Abs(part.distance.value);
         distance = configured > 1f ? Mathf.Clamp(configured, 1.5f, 35f) : 5f;

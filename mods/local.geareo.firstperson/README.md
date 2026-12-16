@@ -8,8 +8,9 @@ Under **Settings → Edit Shortcuts**, use the four **Move** bindings and **Firs
 
 On foot, keyboard signals go to the project's `fps_by_foot` channel. Assign any parts you want to control on foot to that channel.
 
-Find **Follow Camera** next to **Camera** in **Auxiliary**. Place it on your build. In orbit view, click the block to enter. On foot, aim the crosshair at a nearby Follow Camera and press the displayed interaction key. It uses the block's configured keyboard or mouse signal, with **E** as the default.
+Find **Follow Camera** next to **Camera** in **Auxiliary**. Place it on your build and set its **Keyboard channel** for controls while inside. In orbit view, click the block to enter. On foot, aim the crosshair at a nearby Follow Camera and press the displayed interaction key. It uses the block's configured keyboard or mouse signal, with **E** as the default.
 
-Move the mouse to orbit the block and scroll to zoom. **Esc** returns you to the view you entered from, including your previous position and heading if you were on foot. Keyboard input uses the fps_by_foot channel while following.
+Move the mouse to orbit the block and scroll to zoom. **Esc** returns you to the view you entered from, including your previous position and heading if you were on foot. The entry key responds while looking at the block on foot. The chosen Keyboard channel controls your build while inside.
 
 Requires Geareo Mod Loader. The package was built for Geareo 0.12.0 (build 203).
+

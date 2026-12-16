@@ -22,11 +22,11 @@
   {
     "id": "local.geareo.firstperson",
     "name": "First Person",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "creator": "Nyxef",
     "description": "Walk, sprint and jump in running simulations, or orbit a build with the Follow Camera block.",
-    "package": "FirstPerson-1.2.1.zip",
-    "sha256": "25fc6b77d93fc6ddc5adfe3e09dc570d9cc6c2c9e440eea915a3d4b147f86e04",
+    "package": "FirstPerson-1.2.2.zip",
+    "sha256": "a45af83224848622fd72cc4bb19f9ba8cc95f914e70dae3542cbe9890947a98c",
     "cover": "cover.png"
   }
 ]
