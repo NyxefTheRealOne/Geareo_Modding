@@ -13,7 +13,8 @@ internal static class FollowBlock
 {
     private const string PartTag = "geareo_first_person_follow";
     private const string ChannelTag = "geareo_first_person_keyboard_channel";
-    private static bool drawingInspector;
+    private static CameraPart inspectorPart;
+    internal static readonly Dictionary<IntPtr, CameraPartSim> LiveBlocks = new();
     private const string Title = "Follow Camera";
     private const string Hint = "Click in orbit view or use the crosshair prompt on foot.";
 
@@ -69,36 +70,63 @@ internal static class FollowBlock
     [HarmonyPrefix, HarmonyPatch(typeof(CameraPart), nameof(CameraPart.OnExpositorUI))]
     private static void InspectorStart(CameraPart __instance)
     {
-        drawingInspector = Matches(__instance);
+        inspectorPart = Matches(__instance) ? __instance : null;
     }
 
     [HarmonyFinalizer, HarmonyPatch(typeof(CameraPart), nameof(CameraPart.OnExpositorUI))]
-    private static void InspectorEnd() => drawingInspector = false;
+    private static void InspectorEnd() => inspectorPart = null;
 
     [HarmonyPostfix, HarmonyPatch(typeof(CameraPart), nameof(CameraPart.OnExpositorUI))]
-    private static void OutputChannel(CameraPart __instance, ImUIBuilder __0)
+    private static void DrawKeyboardChannel(CameraPart __instance, ImUIBuilder __0)
     {
         if (!Matches(__instance)) return;
-        drawingInspector = false;
-        int before = KeyboardChannel(__instance);
-        int after = ChannelImUIViewExt.Channel(__0, "Keyboard channel", before, Array.Empty<ViewParam>());
-        if (after != before)
-            __instance.metadata[ChannelTag] = new JValue(after);
+        int previous = KeyboardChannel(__instance);
+        int selected = ChannelImUIViewExt.Channel(__0, "Keyboard channel", previous, Array.Empty<ViewParam>());
+        if (selected != previous)
+            __instance.metadata[ChannelTag] = new JValue(selected);
     }
 
+    // Part.Field builds both the label and the control. Skip the entire
+    // named row before either view is allocated.
     [HarmonyPatch]
-    private static class HideEntryChannel
+    private static class HideEntryRow
     {
         private static IEnumerable<MethodBase> TargetMethods() =>
-            typeof(ChannelImUIViewExt).GetMethods().Where(m => m.Name == "Channel" && m.ReturnType == typeof(int));
+            typeof(Part).GetMethods(AccessTools.allDeclared)
+                .Where(m => m.Name == "Field" && m.IsGenericMethodDefinition)
+                .Select(m => m.MakeGenericMethod(typeof(int)));
 
-        private static bool Prefix(object[] __args, ref int __result)
+        private static bool Prefix(Part __instance, string __1, ref int __result)
         {
-            if (!drawingInspector) return true;
-            __result = __args.OfType<int>().First();
+            if (inspectorPart == null || __instance.Pointer != inspectorPart.Pointer
+                || !string.Equals(__1, "channel", StringComparison.OrdinalIgnoreCase)) return true;
+            __result = inspectorPart.channel.value;
             return false;
         }
     }
+
+    [HarmonyPrefix, HarmonyPatch(typeof(CameraPartSim), nameof(CameraPartSim.Setup))]
+    private static void BindEntryChannel(CameraPartSim __instance)
+    {
+        var part = __instance.part;
+        if (!Matches(part)) return;
+        part.channel.value = KeyboardChannels.EnsureFootChannel(part.project).id;
+        var input = new CameraInteraction(part.signal.value);
+        if (part.signal.value != input.EntrySignal)
+            part.signal.value = input.EntrySignal;
+        LiveBlocks[__instance.Pointer] = __instance;
+    }
+
+    [HarmonyPrefix, HarmonyPatch(typeof(HubSim), nameof(HubSim.AddReceiver))]
+    private static void RegisterEntryReceiver(Part __0, ref ChannelId __1)
+    {
+        if (!Matches(__0)) return;
+        __1 = KeyboardChannels.EnsureFootChannel(__0.project).id;
+        Mod.Log.LogInfo($"Registering Follow Camera entry on fps_by_foot (channel {__1}).");
+    }
+
+    [HarmonyPrefix, HarmonyPatch(typeof(CameraPartSim), nameof(CameraPartSim.SimTick))]
+    private static bool ReadEntrySignal(CameraPartSim __instance) => !Matches(__instance.part);
 
     [HarmonyPrefix, HarmonyPatch(typeof(CameraSim), nameof(CameraSim.ToggleCamera))]
     private static bool ToggleFollowBlock(CameraSim __instance, CameraPartSim __0) =>
@@ -107,6 +135,7 @@ internal static class FollowBlock
     [HarmonyPrefix, HarmonyPatch(typeof(CameraPartSim), nameof(CameraPartSim.End))]
     private static void OnPartRemoved(CameraPartSim __instance)
     {
+        LiveBlocks.Remove(__instance.Pointer);
         if (Mod.ActiveCamera is FollowCamera follow && follow.Block == __instance)
             Mod.LeaveFollowCamera();
     }

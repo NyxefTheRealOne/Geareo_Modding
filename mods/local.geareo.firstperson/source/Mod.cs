@@ -59,7 +59,9 @@ public sealed class Mod : IGeareoMod
             if (running && buttonObject == null)
                 CreateButton();
             SetVisible(running);
-            if (running && ActiveCamera == null)
+            if (running && ActiveCamera is WalkCamera walk)
+                UpdateInteraction(walk);
+            else if (running && ActiveCamera == null)
                 TryClickFollowBlock(sim, __instance.port);
         }
         catch (Exception ex) { Fail(ex); }
@@ -102,8 +104,7 @@ public sealed class Mod : IGeareoMod
             if (Cursor.lockState != CursorLockMode.Locked)
                 camera.CaptureCursor();
             camera.Tick();
-            if (camera is WalkCamera walk)
-                UpdateInteraction(walk);
+
             return false;
         }
         catch (Exception ex)
@@ -113,14 +114,18 @@ public sealed class Mod : IGeareoMod
         }
     }
 
-    [HarmonyPostfix, HarmonyPatch(typeof(WorldPointableManager), nameof(WorldPointableManager.GetDown))]
-    private static void IgnoreMiddleClick(ref WorldPointerType __0, ref bool __result)
+    // The simulation page owns its own click and release callbacks. A focus
+    // click can reach these even when the orbit controller does not update.
+    [HarmonyPatch]
+    private static class SimulationPointerCallbacks
     {
-        if (ActiveCamera != null && __0 == WorldPointerType.Middle)
-        {
-            __0 = WorldPointerType.None;
-            __result = false;
-        }
+        private static IEnumerable<System.Reflection.MethodBase> TargetMethods() =>
+            AccessTools.Inner(typeof(ProjectSimPageView), "__c__DisplayClass8_0")
+                .GetMethods(AccessTools.allDeclared)
+                .Where(m => m.GetParameters().Length == 1 && m.GetParameters()[0].ParameterType == typeof(WorldPointerEvent));
+
+        private static bool Prefix(WorldPointerEvent __0) =>
+            ActiveCamera == null || __0?.pointer?.type != WorldPointerType.Middle;
     }
 
     [HarmonyPrefix, HarmonyPatch(typeof(OrbitCameraController), nameof(OrbitCameraController.AttachTo))]
@@ -133,6 +138,7 @@ public sealed class Mod : IGeareoMod
             controller._targetPosition_k__BackingField = controller.anchor.position;
         controller._attachedTo_k__BackingField = null;
         controller._attachedPosition_k__BackingField = Vector3.zero;
+        controller.isAttached = false;
         controller.startAttachedTo = null;
         controller.startAttachedPosition = Vector3.zero;
         controller.isGo = false;
@@ -149,7 +155,7 @@ public sealed class Mod : IGeareoMod
         if (ActiveCamera == null && escapeFrame != Time.frameCount)
             return true;
 
-        if (escapeFrame != Time.frameCount)
+        if (escapeFrame != Time.frameCount && Keyboard.current?.escapeKey.wasPressedThisFrame == true)
             HandleEscape();
         __result = true;
         return false;
@@ -282,7 +288,7 @@ public sealed class Mod : IGeareoMod
 
     private static void EnterFollowCamera(CameraSim sim, CameraPartSim block)
     {
-        if (failed || page == null || page.sim != sim.project || buttonObject == null || !buttonObject.activeInHierarchy)
+        if (failed || buttonObject == null || !buttonObject.activeInHierarchy)
             return;
 
         try
@@ -298,6 +304,8 @@ public sealed class Mod : IGeareoMod
             suspendedWalk = ActiveCamera as WalkCamera;
             cameraSwitchFrame = Time.frameCount;
             EnterCamera(camera);
+            camera.Tick();
+            Log.LogInfo("Entered Follow Camera.");
         }
         catch (Exception ex)
         {
@@ -321,8 +329,17 @@ public sealed class Mod : IGeareoMod
 
         var input = new CameraInteraction(target.part.signal.value);
         SetInteractionPrompt($"[{input.Label}] Enter Follow Camera");
-        if (input.Pressed)
-            EnterFollowCamera(cameraSim, target);
+        if (!input.Pressed || target.receiver == null) return;
+        // Channel IDs belong to the owning project. A spawned build can have
+        // a different numeric ID for fps_by_foot than the walking player.
+        var footChannel = KeyboardChannels.EnsureFootChannel(target.part.project).id;
+        if (target.receiver.channel != footChannel)
+        {
+            Log.LogWarning($"Follow Camera receiver is {target.receiver.channel}, expected {footChannel}.");
+            return;
+        }
+        target.receiver.SetValue(input.EntrySignal, 1f);
+        EnterFollowCamera(cameraSim, target);
     }
 
     private static void SetInteractionPrompt(string text)
@@ -366,23 +383,30 @@ public sealed class Mod : IGeareoMod
             hit = other;
             hitSomething = true;
         }
-        if (!hitSomething || hit.collider == null)
-            return null;
-
-        var target = hit.collider.GetComponentInParent<CameraPartSim>()
-            ?? hit.collider.GetComponentInParent<SimShape>()?.part?.TryCast<CameraPartSim>();
-        if (target != null && target.project == sim && FollowBlock.Matches(target.part))
-            return target;
-
-        var parts = cameraSim.allCameraParts;
-        if (parts == null)
-            return null;
-        foreach (var block in parts)
+        CameraPartSim nearest = null;
+        float limit = hitSomething ? hit.distance + .015f : reach;
+        foreach (var block in FollowBlock.LiveBlocks.Values)
         {
-            if (block != null && FollowBlock.Matches(block.part) && block.colliders?.Contains(hit.collider) == true)
+            if (block == null || block.project != sim) continue;
+            if (hitSomething && block.colliders?.Contains(hit.collider) == true)
                 return block;
+            // Parts welded into a cluster can share a physics collider. Test
+            // the visible camera box in its own coordinates to identify it.
+            var renderer = block.visual?.rend;
+            if (renderer == null) continue;
+            var transform = renderer.transform;
+            var direction = transform.InverseTransformVector(ray.direction);
+            float scale = direction.magnitude;
+            if (scale <= 0f) continue;
+            var localRay = new Ray(transform.InverseTransformPoint(ray.origin), direction / scale);
+            var bounds = renderer.localBounds;
+            if (!bounds.IntersectRay(localRay, out float localDistance)) continue;
+            float distance = localDistance / scale;
+            if (distance > limit) continue;
+            nearest = block;
+            limit = distance;
         }
-        return null;
+        return nearest;
     }
 
     private static void ReleaseBuiltInCamera(CameraSim sim)
@@ -395,7 +419,7 @@ public sealed class Mod : IGeareoMod
     {
         ActiveCamera = camera;
         camera.CaptureCursor();
-        label.text = "ESC";
+        label.text = camera is FollowCamera ? "CAM" : "ESC";
         crosshair.SetActive(true);
         SetInteractionPrompt(null);
     }

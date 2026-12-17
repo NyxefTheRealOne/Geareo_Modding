@@ -10,9 +10,14 @@ internal readonly struct CameraInteraction
 
     internal CameraInteraction(Signal signal)
     {
-        key = signal?.type == SignalType.Keyboard && signal.inputKey != Key.None && signal.inputKey != Key.Escape
-            ? signal.inputKey : Key.E;
         button = signal?.type == SignalType.Mouse ? signal.mouse : SignalMouse.None;
+        // The serialized SignalKey uses Unity's physical key codes.
+        var configured = (Key)(int)(signal?.key ?? SignalKey.None);
+        bool hasKey = signal?.type == SignalType.Keyboard && configured != Key.None
+            && configured != Key.Escape && Enum.IsDefined(typeof(Key), configured);
+        key = hasKey ? configured : Key.F;
+        EntrySignal = hasKey || button != SignalMouse.None
+            ? signal : new Signal { type = SignalType.Keyboard, key = SignalKey.F };
     }
 
     internal string Label => button switch
@@ -35,4 +40,5 @@ internal readonly struct CameraInteraction
         _ => Keyboard.current?[key]?.wasPressedThisFrame == true
     };
 
+    internal Signal EntrySignal { get; }
 }
